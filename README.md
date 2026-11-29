@@ -24,6 +24,16 @@ See `BUILD-REPORT.md` for the tool-by-tool status and test results.
 - Site name, tagline and pricing: `lib/site.js` (one place — `SITE_NAME`).
 - Tool registry (names, categories, copy): `lib/tools.js`.
 
+## Admin panel
+
+`/admin` — sign in with the admin password to change the site name,
+homepage wording, Premium pricing and which tools are live or
+Premium-gated, without touching code. Set the password with the
+`ADMIN_PASSWORD` environment variable (see `.env.example`); until then
+the local-development default `mypdf-admin` applies. Settings save to
+Supabase when it is connected, otherwise to `data/settings.json`. Full
+details in `BUILD-REPORT.md` → "Admin panel".
+
 ## Deploy
 
 Push to GitHub, then import the repo in Vercel (Next.js preset). Push using the

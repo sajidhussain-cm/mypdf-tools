@@ -1,24 +1,26 @@
 import Link from 'next/link';
-import { SITE_NAME, PRICING } from '../../lib/site';
+import { getSettings } from '../../lib/settings';
 
-export const metadata = { title: `Premium — ${SITE_NAME}` };
+export async function generateMetadata() {
+  const settings = await getSettings();
+  return { title: `Premium — ${settings.siteName}` };
+}
 
-export default function PremiumPage() {
+export default async function PremiumPage() {
+  const settings = await getSettings();
+  const PRICING = settings.pricing;
   return (
     <div className="wrap">
       <section className="tool-head">
-        <h1>{SITE_NAME} Premium</h1>
-        <p>
-          The everyday tools stay free. Premium unlocks the advanced shelf — OCR, AI help,
-          document compare, archiving — plus bigger files and batch processing.
-        </p>
+        <h1>{settings.siteName} Premium</h1>
+        <p>{settings.premiumIntro}</p>
       </section>
       <div className="price-grid">
         {PRICING.tiers.map((tier) => (
           <article key={tier.id} className={`price-card${tier.featured ? ' featured' : ''}`}>
             <h3>{tier.name}</h3>
             <div className="amount">
-              {tier.monthly === 0 ? 'Free' : `${PRICING.currencySymbol} ${tier.monthly.toLocaleString()}`}
+              {tier.monthly === 0 ? 'Free' : `${PRICING.currencySymbol} ${Number(tier.monthly).toLocaleString()}`}
               {tier.monthly > 0 && <small> / month</small>}
             </div>
             <p style={{ margin: 0, color: 'var(--ink-soft)' }}>{tier.blurb}</p>

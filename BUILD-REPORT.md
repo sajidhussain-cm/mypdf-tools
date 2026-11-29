@@ -93,3 +93,65 @@ pdf.js canvas work and could not be screenshot-tested on this headless VM.
 2. Import the repo in Vercel (framework: Next.js) — deploys automatically.
    The Vercel connector on this machine is not connected either.
 3. Later: real domain + checkout for Premium.
+
+## Admin panel (added 2026-11-29)
+
+Every site gets its own panel; this one is styled independently of the
+owner's other panels — a dark ink-teal sidebar "control room" with a warm
+paper workspace, serif display headings, and amber reserved for Premium.
+No top bar, no shared templates.
+
+**Routes**
+
+| Route | What it does |
+|---|---|
+| `/admin/login` | Password sign-in (the only public admin route) |
+| `/admin` | Overview — live/premium tool counts, Pro price, settings storage, quick links |
+| `/admin/site` | Site & content — site name, tagline, meta description, homepage hero headline/accent/subtext, Premium band headline/text, Premium page intro |
+| `/admin/pricing` | The 3 Premium tiers — name, monthly price (PKR), blurb, button text, featured tier, feature list (one per line), plus currency code/symbol |
+| `/admin/tools` | All 31 tools in one table — per-tool **Live** on/off and **Premium** gate toggles, with search + category filter and a "what the visitor sees" column |
+
+**Sign-in & the password.** A single admin password guards the panel
+(`middleware.js` redirects anyone without a valid session cookie to the
+login page; the cookie is an HMAC token keyed by the password, so
+changing the password signs everyone out). The password comes from the
+**`ADMIN_PASSWORD`** environment variable — set it in `.env.local`
+locally or in Vercel → Project → Settings → Environment Variables. Until
+it is set, a documented local-development default (`mypdf-admin`) is
+used so the panel works out of the box, and the Overview page shows a
+warning banner until a real password is set. See `.env.example`.
+
+**What it controls & how the site reads it.** All edits land in one
+settings document (`lib/settings.js`): brand text, hero copy, Premium
+copy, pricing, and per-tool `{ enabled, premium }` flags. The public
+site reads settings server-side everywhere the values appear — root
+layout/metadata, header, footer, homepage (now a server page feeding
+`components/HomeClient.js`), `/premium`, and every tool page — with
+`lib/site.js` values as the defaults, so the site renders identically
+before anything is ever saved. Pages revalidate every 60s, so an admin
+edit appears publicly within about a minute. A switched-off tool
+disappears from the homepage/footer and its page shows a "switched off"
+notice; a Premium-flagged tool shows the Premium upgrade gate (the three
+server-only tools — AI Summarizer, Translate, PDF/A — are always gated).
+
+**How settings persist** (same pattern as the owner's other sites):
+Supabase first — one row (`key = "site.settings"`, value = JSON) in the
+`site_settings` table from `supabase/schema.sql`, read with the anon key
+and written from the API route with the service-role key when
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and
+`SUPABASE_SERVICE_ROLE_KEY` are set. Without Supabase (or if a write
+fails), settings fall back to the local file `data/settings.json`, so
+the panel works immediately with zero setup; connect Supabase later and
+no code changes — the next save goes to the database.
+
+**Verification.** `npm run build` succeeds (44 routes, including the 5
+admin pages and 3 admin API routes; middleware compiled). Tool tests
+still pass 20/20. A live smoke test against `next start` confirmed:
+unauthenticated `/admin` redirects to login, wrong password → 401,
+default-password login → session cookie, settings GET/PUT round-trip,
+and — after saving a renamed site, a disabled tool, a Premium-gated tool
+and a changed Pro price to the local store — all four changes appeared
+on the public homepage, tool pages and /premium within ~60 seconds.
+The test settings file was deleted afterwards; the site is back on its
+built-in defaults and all admin-panel changes are **uncommitted** in the
+working tree for the deploy step to pick up.

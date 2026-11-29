@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SITE_NAME } from '../lib/site';
 
-export default function PremiumGate({ tool }) {
+export default function PremiumGate({ tool, siteName = SITE_NAME }) {
   return (
     <div className="gate">
       <div className="lock-ic">
@@ -11,7 +11,7 @@ export default function PremiumGate({ tool }) {
       </div>
       <h2>{tool.name} is a Premium tool</h2>
       <p>
-        {tool.blurb} This one runs on {SITE_NAME} Premium — it needs server-grade AI and
+        {tool.blurb} This one runs on {siteName} Premium — it needs server-grade AI and
         conversion engines, so it is not part of the free in-browser set.
       </p>
       <Link href="/premium" className="btn btn-amber btn-big">See Premium plans</Link>

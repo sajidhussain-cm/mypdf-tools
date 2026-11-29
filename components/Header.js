@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { SITE_NAME } from '../lib/site';
 
-export default function Header() {
+export default function Header({ siteName = SITE_NAME }) {
   return (
     <header className="site-header">
       <div className="wrap header-in">
-        <Link href="/" className="logo" aria-label={`${SITE_NAME} home`}>
-          <span className="logo-mark">M</span>
-          <span>{SITE_NAME}</span>
+        <Link href="/" className="logo" aria-label={`${siteName} home`}>
+          <span className="logo-mark">{siteName.charAt(0)}</span>
+          <span>{siteName}</span>
         </Link>
         <nav className="main-nav">
           <Link href="/#tools">All tools</Link>
