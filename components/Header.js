@@ -1,0 +1,25 @@
+import Link from 'next/link';
+import { SITE_NAME } from '../lib/site';
+
+export default function Header() {
+  return (
+    <header className="site-header">
+      <div className="wrap header-in">
+        <Link href="/" className="logo" aria-label={`${SITE_NAME} home`}>
+          <span className="logo-mark">M</span>
+          <span>{SITE_NAME}</span>
+        </Link>
+        <nav className="main-nav">
+          <Link href="/#tools">All tools</Link>
+          <Link href="/#tools">Convert</Link>
+          <Link href="/#tools">Edit</Link>
+          <Link href="/premium">Pricing</Link>
+        </nav>
+        <div className="header-actions">
+          <Link href="/premium" className="btn btn-ghost">Sign in</Link>
+          <Link href="/premium" className="btn btn-amber">Go Premium</Link>
+        </div>
+      </div>
+    </header>
+  );
+}

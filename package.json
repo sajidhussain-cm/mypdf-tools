@@ -1,0 +1,26 @@
+{
+  "name": "pdftools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Everyday PDF tools that run privately in your browser.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test:tools": "node tests/run-tests.mjs"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "pdf-lib": "^1.17.1",
+    "@cantoo/pdf-lib": "^1.20.3",
+    "@neslinesli93/qpdf-wasm": "^0.3.0",
+    "pdfjs-dist": "3.11.174",
+    "jszip": "^3.10.1",
+    "xlsx": "^0.18.5",
+    "pptxgenjs": "^3.12.0",
+    "tesseract.js": "^5.1.1",
+    "jspdf": "^2.5.2"
+  }
+}
