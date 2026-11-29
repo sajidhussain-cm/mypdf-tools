@@ -14,7 +14,7 @@ export default function PremiumGate({ tool, siteName = SITE_NAME }) {
         {tool.blurb} This one runs on {siteName} Premium — it needs server-grade AI and
         conversion engines, so it is not part of the free in-browser set.
       </p>
-      <Link href="/premium" className="btn btn-amber btn-big">See Premium plans</Link>
+      <Link href="/premium" className="btn btn-violet btn-big">See Premium plans</Link>
       <p style={{ marginTop: 16, fontSize: '.88rem' }}>
         Meanwhile, every Organize, Optimize, Convert, Edit and Security basic stays free.
       </p>

@@ -71,7 +71,7 @@ export default function HomeClient({ tools, settings }) {
           <h2>{settings.premiumHeadline}</h2>
           <p>{settings.premiumText}</p>
           {pro && (
-            <Link href="/premium" className="btn btn-amber btn-big">
+            <Link href="/premium" className="btn btn-violet btn-big">
               See {pro.name} — {pricing.currencySymbol} {Number(pro.monthly).toLocaleString()}/month
             </Link>
           )}

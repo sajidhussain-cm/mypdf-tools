@@ -11,7 +11,7 @@ export default function Footer({ siteName = SITE_NAME, tagline = SITE_TAGLINE, t
         <div className="footer-in">
           <div>
             <Link href="/" className="logo">
-              <span className="logo-mark">{siteName.charAt(0)}</span>
+              <img src="/logo.svg" alt="" className="logo-img" width={38} height={38} />
               <span>{siteName}</span>
             </Link>
             <p>{tagline}. Files are processed on your own device — nothing is uploaded to a server.</p>

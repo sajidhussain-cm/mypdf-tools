@@ -6,7 +6,7 @@ export default function Header({ siteName = SITE_NAME }) {
     <header className="site-header">
       <div className="wrap header-in">
         <Link href="/" className="logo" aria-label={`${siteName} home`}>
-          <span className="logo-mark">{siteName.charAt(0)}</span>
+          <img src="/logo.svg" alt="" className="logo-img" width={38} height={38} />
           <span>{siteName}</span>
         </Link>
         <nav className="main-nav">
@@ -17,7 +17,7 @@ export default function Header({ siteName = SITE_NAME }) {
         </nav>
         <div className="header-actions">
           <Link href="/premium" className="btn btn-ghost">Sign in</Link>
-          <Link href="/premium" className="btn btn-amber">Go Premium</Link>
+          <Link href="/premium" className="btn btn-violet">Go Premium</Link>
         </div>
       </div>
     </header>

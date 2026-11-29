@@ -37,7 +37,7 @@ export default async function ToolPage({ params }) {
       </section>
       {!tool.enabled ? (
         <div className="gate">
-          <div className="lock-ic" style={{ background: 'var(--teal-tint)', color: 'var(--teal)' }}>
+          <div className="lock-ic" style={{ background: 'var(--brand-tint)', color: 'var(--brand)' }}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
               <path d="M9 5v14M15 5v14" />
             </svg>
