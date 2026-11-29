@@ -1,24 +1,28 @@
 /* ── MyPDF Tools admin panel ──────────────────────────────────────────────
-   Its own design language: a deep ink-teal sidebar "control room" with a
-   warm paper workspace, serif display headings, amber reserved for
-   Premium. Deliberately unlike the public site's light top-bar layout
-   and unlike the owner's other admin panels. */
+   Colour scheme matched to the public site: full-white surfaces, pink
+   brand accents (#d81b60), deep violet as the secondary accent, ink
+   text. The panel keeps its own layout — a sidebar "control room" with
+   serif display headings — deliberately unlike the public site's
+   light top-bar layout and unlike the owner's other admin panels. */
 
 :root {
-  --padm-ink: #0a2421;
-  --padm-ink-2: #0d2f2b;
-  --padm-side-text: #c9ddd3;
-  --padm-side-mute: #7fa398;
-  --padm-bg: #f3eee1;
-  --padm-card: #fffdf8;
+  --padm-ink: #ffffff;
+  --padm-ink-2: #fdf3f7;
+  --padm-side-text: #16302c;
+  --padm-side-mute: #47635c;
+  --padm-bg: #ffffff;
+  --padm-card: #ffffff;
   --padm-line: #ddd3bf;
-  --padm-line-dark: rgba(255, 255, 255, .09);
-  --padm-teal: #0b3d3a;
-  --padm-teal-2: #0e7c7b;
-  --padm-amber: #e9a13b;
-  --padm-amber-deep: #b97a1d;
+  --padm-line-dark: rgba(22, 48, 44, .12);
+  --padm-teal: #16302c;
+  --padm-teal-2: #d81b60;
+  --padm-brand: #d81b60;
+  --padm-brand-2: #c2185b;
+  --padm-brand-tint: #fce4ec;
+  --padm-amber: #5e35b1;
+  --padm-amber-deep: #4527a0;
   --padm-danger: #b3372c;
-  --padm-ok: #17705c;
+  --padm-ok: #4527a0;
   --padm-radius: 14px;
   --padm-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
@@ -34,16 +38,17 @@ body.adm-mode main { display: block; }
 .padm-side {
   width: 252px; flex: none; position: sticky; top: 0; height: 100vh;
   background: linear-gradient(180deg, var(--padm-ink) 0%, var(--padm-ink-2) 100%);
+  border-right: 1px solid var(--padm-line);
   color: var(--padm-side-text); display: flex; flex-direction: column;
   padding: 22px 16px 16px; gap: 6px; overflow-y: auto;
 }
 .padm-brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 18px; border-bottom: 1px solid var(--padm-line-dark); margin-bottom: 14px; }
 .padm-brand-mark {
   width: 38px; height: 38px; border-radius: 10px; flex: none;
-  background: var(--padm-amber); color: #3a2703; display: grid; place-items: center;
+  background: var(--padm-brand); color: #fff; display: grid; place-items: center;
   font-family: var(--padm-display); font-weight: 700; font-size: 1.1rem;
 }
-.padm-brand-name { font-family: var(--padm-display); font-weight: 700; font-size: 1.12rem; color: #fdf8ec; line-height: 1.15; }
+.padm-brand-name { font-family: var(--padm-display); font-weight: 700; font-size: 1.12rem; color: var(--padm-teal); line-height: 1.15; }
 .padm-brand-sub { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--padm-amber); margin-top: 3px; }
 .padm-nav-label { font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--padm-side-mute); padding: 10px 10px 5px; }
 .padm-nav { display: grid; gap: 2px; }
@@ -53,11 +58,11 @@ body.adm-mode main { display: block; }
   color: var(--padm-side-text); font-size: .94rem; font-weight: 550; text-align: left;
   position: relative; cursor: pointer;
 }
-.padm-nav a:hover, .padm-nav button:hover { background: rgba(255, 255, 255, .06); color: #fff; }
-.padm-nav a.active { background: rgba(255, 255, 255, .09); color: #fff; }
+.padm-nav a:hover, .padm-nav button:hover { background: var(--padm-brand-tint); color: var(--padm-brand-2); }
+.padm-nav a.active { background: var(--padm-brand-tint); color: var(--padm-brand-2); }
 .padm-nav a.active::before {
   content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px;
-  width: 3px; border-radius: 3px; background: var(--padm-amber);
+  width: 3px; border-radius: 3px; background: var(--padm-brand);
 }
 .padm-nav-ic { width: 22px; text-align: center; flex: none; opacity: .85; }
 .padm-side-foot { margin-top: auto; border-top: 1px solid var(--padm-line-dark); padding-top: 12px; display: grid; gap: 2px; }
@@ -86,12 +91,12 @@ body.adm-mode main { display: block; }
 .padm-quick h3 { margin: 0 0 5px; font-size: 1rem; color: var(--padm-teal); }
 .padm-quick p { margin: 0; color: #47635c; font-size: .89rem; line-height: 1.5; }
 .padm-warn {
-  border: 1px solid #ecd9ac; background: #fdf3da; color: #6d5312;
+  border: 1px solid #f3b8cf; background: var(--padm-brand-tint); color: #7a1038;
   border-radius: var(--padm-radius); padding: 16px 20px; margin-bottom: 18px;
   font-size: .93rem; line-height: 1.55;
 }
-.padm-warn b { color: #57420c; }
-.padm-warn code { background: rgba(185, 122, 29, .14); padding: 1px 6px; border-radius: 6px; font-size: .86em; }
+.padm-warn b { color: #5e0c2c; }
+.padm-warn code { background: rgba(216, 27, 96, .12); padding: 1px 6px; border-radius: 6px; font-size: .86em; }
 .padm-error { border: 1px solid #eec5bf; background: #fbeae7; color: #7c231a; border-radius: var(--padm-radius); padding: 14px 18px; margin-bottom: 18px; font-size: .93rem; }
 
 /* ── Forms ─────────────────────────────────────────────── */
@@ -99,7 +104,7 @@ body.adm-mode main { display: block; }
 .padm-fields.two { grid-template-columns: 1fr 1fr; }
 .padm-field { display: grid; gap: 6px; }
 .padm-field label { font-size: .86rem; font-weight: 650; color: var(--padm-teal); }
-.padm-field .padm-hint { font-size: .8rem; color: #7d938a; line-height: 1.4; }
+.padm-field .padm-hint { font-size: .8rem; color: #837768; line-height: 1.4; }
 .padm-field input[type="text"], .padm-field input[type="number"], .padm-field input[type="password"],
 .padm-field select, .padm-field textarea {
   border: 1px solid var(--padm-line); border-radius: 10px; padding: 10px 12px;
@@ -107,7 +112,7 @@ body.adm-mode main { display: block; }
 }
 .padm-field textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
 .padm-field input:focus, .padm-field select:focus, .padm-field textarea:focus {
-  outline: 2px solid rgba(14, 124, 123, .35); border-color: var(--padm-teal-2);
+  outline: 2px solid rgba(216, 27, 96, .35); border-color: var(--padm-teal-2);
 }
 .padm-check { display: flex; align-items: center; gap: 10px; font-size: .93rem; font-weight: 550; }
 
@@ -120,15 +125,15 @@ body.adm-mode main { display: block; }
 }
 .padm-btn:active { transform: translateY(1px); }
 .padm-btn[disabled] { opacity: .5; cursor: not-allowed; }
-.padm-btn-primary { background: var(--padm-teal); color: #fdf8ec; }
-.padm-btn-primary:hover:not([disabled]) { background: var(--padm-teal-2); }
+.padm-btn-primary { background: var(--padm-brand); color: #fff; }
+.padm-btn-primary:hover:not([disabled]) { background: var(--padm-brand-2); }
 .padm-btn-quiet { background: transparent; border-color: var(--padm-line); color: #47635c; }
 .padm-btn-quiet:hover:not([disabled]) { border-color: var(--padm-teal-2); color: var(--padm-teal); }
-.padm-btn-amber { background: var(--padm-amber); color: #3a2703; }
+.padm-btn-amber { background: var(--padm-amber); color: #fff; }
 .padm-savebar {
   position: fixed; left: 252px; right: 0; bottom: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 13px 34px; background: rgba(255, 253, 248, .94); backdrop-filter: blur(8px);
+  padding: 13px 34px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px);
   border-top: 1px solid var(--padm-line);
 }
 .padm-savebar-status { font-size: .9rem; color: #47635c; }
@@ -140,12 +145,12 @@ body.adm-mode main { display: block; }
 /* ── Switch ────────────────────────────────────────────── */
 .padm-switch {
   width: 42px; height: 24px; border-radius: 999px; border: 1px solid var(--padm-line);
-  background: #e7dfc9; position: relative; flex: none; cursor: pointer; padding: 0;
+  background: #eadce3; position: relative; flex: none; cursor: pointer; padding: 0;
   transition: background .15s, border-color .15s;
 }
 .padm-switch .padm-switch-knob {
   position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
-  background: #fffdf8; box-shadow: 0 1px 3px rgba(22, 48, 44, .3); transition: left .15s;
+  background: #ffffff; box-shadow: 0 1px 3px rgba(22, 48, 44, .3); transition: left .15s;
 }
 .padm-switch.on { background: var(--padm-teal-2); border-color: var(--padm-teal-2); }
 .padm-switch.on .padm-switch-knob { left: 20px; }
@@ -163,13 +168,13 @@ body.adm-mode main { display: block; }
 .padm-table th {
   text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; color: #47635c; padding: 12px 16px;
-  border-bottom: 1px solid var(--padm-line); background: #faf6ec;
+  border-bottom: 1px solid var(--padm-line); background: #fdf6f9;
 }
 .padm-table td { padding: 12px 16px; border-bottom: 1px solid #eee5cf; vertical-align: middle; font-size: .93rem; }
 .padm-table tr:last-child td { border-bottom: 0; }
-.padm-table tr.off td .padm-tool-name { color: #93a89f; }
+.padm-table tr.off td .padm-tool-name { color: #a79c8d; }
 .padm-tool-name { font-weight: 650; color: #16302c; display: flex; align-items: center; gap: 8px; }
-.padm-tool-slug { font-size: .78rem; color: #7d938a; font-family: ui-monospace, Menlo, monospace; }
+.padm-tool-slug { font-size: .78rem; color: #837768; font-family: ui-monospace, Menlo, monospace; }
 .padm-cat { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--padm-teal-2); }
 .padm-lock-note { font-size: .76rem; color: var(--padm-amber-deep); display: block; margin-top: 3px; }
 .padm-row-state { font-size: .82rem; color: #47635c; white-space: nowrap; }
@@ -178,26 +183,27 @@ body.adm-mode main { display: block; }
 .padm-tier-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .padm-tier-head h2 { margin: 0; }
 .padm-tier-price { font-family: var(--padm-display); font-size: 1.3rem; font-weight: 700; color: var(--padm-teal); margin-left: auto; }
-.padm-badge-featured { font-size: .66rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; background: var(--padm-amber); color: #3a2703; border-radius: 999px; padding: 3px 9px; }
+.padm-badge-featured { font-size: .66rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; background: var(--padm-amber); color: #fff; border-radius: 999px; padding: 3px 9px; }
 
 /* ── Login ─────────────────────────────────────────────── */
 .padm-login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--padm-bg); }
 .padm-login-card {
   width: 100%; max-width: 400px; background: var(--padm-ink); color: var(--padm-side-text);
-  border-radius: 20px; padding: 36px 34px 30px; box-shadow: 0 24px 60px rgba(10, 36, 33, .35);
+  border: 1px solid var(--padm-line);
+  border-radius: 20px; padding: 36px 34px 30px; box-shadow: 0 24px 60px rgba(38, 24, 32, .18);
 }
 .padm-login-card .padm-brand { border-bottom: 0; padding: 0 0 6px; margin-bottom: 10px; }
-.padm-login-card h1 { font-family: var(--padm-display); color: #fdf8ec; font-size: 1.45rem; margin: 6px 0 6px; font-weight: 650; }
+.padm-login-card h1 { font-family: var(--padm-display); color: var(--padm-teal); font-size: 1.45rem; margin: 6px 0 6px; font-weight: 650; }
 .padm-login-card p { color: var(--padm-side-mute); font-size: .92rem; line-height: 1.55; margin: 0 0 20px; }
 .padm-login-card .padm-field label { color: var(--padm-side-text); }
 .padm-login-card .padm-field input {
-  background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .16); color: #fdf8ec;
+  background: #fff; border-color: var(--padm-line); color: #16302c;
 }
-.padm-login-card .padm-field input:focus { outline-color: rgba(233, 161, 59, .5); border-color: var(--padm-amber); }
+.padm-login-card .padm-field input:focus { outline-color: rgba(216, 27, 96, .4); border-color: var(--padm-brand); }
 .padm-login-error { background: rgba(179, 55, 44, .18); border: 1px solid rgba(255, 150, 140, .4); color: #ffc9c2; border-radius: 10px; padding: 10px 13px; font-size: .89rem; margin-bottom: 14px; }
 .padm-login-card .padm-btn { width: 100%; margin-top: 16px; }
 .padm-login-back { display: block; text-align: center; margin-top: 16px; font-size: .88rem; color: var(--padm-side-mute); }
-.padm-login-back:hover { color: #fff; }
+.padm-login-back:hover { color: var(--padm-brand-2); }
 
 @media (max-width: 900px) {
   .padm-shell { flex-direction: column; }
