@@ -7,7 +7,7 @@
 
 :root {
   --padm-ink: #ffffff;
-  --padm-ink-2: #fdf3f7;
+  --padm-ink-2: #ffffff;
   --padm-side-text: #16302c;
   --padm-side-mute: #47635c;
   --padm-bg: #ffffff;
@@ -168,7 +168,7 @@ body.adm-mode main { display: block; }
 .padm-table th {
   text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; color: #47635c; padding: 12px 16px;
-  border-bottom: 1px solid var(--padm-line); background: #fdf6f9;
+  border-bottom: 1px solid var(--padm-line); background: #ffffff;
 }
 .padm-table td { padding: 12px 16px; border-bottom: 1px solid #eee5cf; vertical-align: middle; font-size: .93rem; }
 .padm-table tr:last-child td { border-bottom: 0; }
