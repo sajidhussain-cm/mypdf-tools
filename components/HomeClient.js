@@ -20,10 +20,17 @@ export default function HomeClient({ tools, settings }) {
 
   const pricing = settings.pricing;
   const pro = pricing.tiers.find((t) => t.id === 'pro') || pricing.tiers[1];
+  const mergeTool = tools.find((t) => t.slug === 'merge-pdf');
+
+  const quickSearch = (word) => {
+    setQuery(word);
+    document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <div className="wrap">
       <section className="hero">
+        <span className="hero-eyebrow"><i />{tools.length} tools · 100% in your browser</span>
         <h1>{settings.heroHeadline} <em>{settings.heroAccent}</em></h1>
         <p>{settings.heroSubtext}</p>
         <div className="hero-search">
@@ -33,14 +40,75 @@ export default function HomeClient({ tools, settings }) {
           />
           <a className="btn btn-primary" href="#tools">Find a tool</a>
         </div>
+        <div className="hero-quick">
+          <span>Popular:</span>
+          {['Merge', 'Compress', 'Sign', 'OCR'].map((w) => (
+            <button key={w} type="button" onClick={() => quickSearch(w.toLowerCase())}>{w}</button>
+          ))}
+        </div>
         <div className="hero-points">
           <span>No sign-up to start</span>
           <span>Files stay on your device</span>
           <span>Free everyday tools</span>
         </div>
+
+        <div className="hero-frame-zone">
+          <span className="frame-badge b1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM9 11V7a3 3 0 0 1 6 0v4M12 15v3" /></svg>
+            Nothing is uploaded
+          </span>
+          <span className="frame-badge b2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2Z" /></svg>
+            Done in seconds
+          </span>
+          <div className="app-frame" role="img" aria-label="Preview of the Merge PDF tool: three PDF files combined into one merged file, ready to download.">
+            <div className="app-frame-bar" aria-hidden="true">
+              <span className="dot" style={{ background: '#f3b8cd' }} />
+              <span className="dot" style={{ background: '#d9c6d0' }} />
+              <span className="dot" style={{ background: '#c5b3e6' }} />
+              <span className="app-frame-title">
+                {mergeTool && <span className="tool-ic"><ToolIcon path={mergeTool.icon} size={15} /></span>}
+                Merge PDF
+              </span>
+              <span className="app-frame-live"><i />In-browser</span>
+            </div>
+            <div className="app-frame-body" aria-hidden="true">
+              <span className="doc-page">
+                <span className="ln" /><span className="ln mid" /><span className="ln" /><span className="ln short" />
+                <span className="fname">contract.pdf</span><span className="fmeta">12 pages</span>
+              </span>
+              <span className="frame-op">+</span>
+              <span className="doc-page">
+                <span className="ln" /><span className="ln short" /><span className="ln mid" /><span className="ln" />
+                <span className="fname">invoice.pdf</span><span className="fmeta">2 pages</span>
+              </span>
+              <span className="frame-op">+</span>
+              <span className="doc-page">
+                <span className="ln mid" /><span className="ln" /><span className="ln short" /><span className="ln mid" />
+                <span className="fname">annex.pdf</span><span className="fmeta">5 pages</span>
+              </span>
+              <span className="frame-arrow">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15m-6-7 7 7-7 7" /></svg>
+              </span>
+              <span className="doc-page out">
+                <span className="ln" /><span className="ln mid" /><span className="ln" /><span className="ln mid" /><span className="ln short" />
+                <span className="fname">merged.pdf</span><span className="fmeta">19 pages · one file</span>
+              </span>
+            </div>
+            <div className="app-frame-foot" aria-hidden="true">
+              <div className="progress"><i style={{ width: '100%' }} /></div>
+              <span className="ready">Ready — processed on this device</span>
+              <span className="btn btn-primary">Download</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="tools">
+        <div className="tools-head">
+          <h2>The toolbox, <em>all {tools.length} of them</em></h2>
+          <p>One honest tool per job. Pick a category, or search — every one runs the same simple way.</p>
+        </div>
         <div className="tabs" role="tablist">
           {CATEGORIES.map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id}
@@ -60,10 +128,41 @@ export default function HomeClient({ tools, settings }) {
                 <h3>{t.name}{(t.premium || t.premiumOnly) && <span className="badge-pro">Pro</span>}</h3>
                 <p>{t.blurb}</p>
                 <span className="cat-label">{categoryLabel(t.category)}</span>
+                <span className="card-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15m-6-7 7 7-7 7" /></svg>
+                </span>
               </Link>
             ))}
           </div>
         )}
+      </section>
+
+      <section id="how">
+        <h2 className="section-title">How it works — <em>the same three steps, every time</em></h2>
+        <p className="section-sub">Learn one tool and you have learned them all.</p>
+        <div className="steps">
+          <div className="step">
+            <span className="step-num">1</span>
+            <div>
+              <h3>Drop your file</h3>
+              <p>Drag a PDF onto the tool page, or click to browse. It opens on your device — it is never uploaded anywhere.</p>
+            </div>
+          </div>
+          <div className="step">
+            <span className="step-num">2</span>
+            <div>
+              <h3>Pick your options</h3>
+              <p>Pages, quality, position, password — only the choices that matter for that job, in plain words.</p>
+            </div>
+          </div>
+          <div className="step">
+            <span className="step-num">3</span>
+            <div>
+              <h3>Download the result</h3>
+              <p>Your finished file is ready in seconds. Close the tab and nothing of your document stays behind.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="premium-band">
@@ -71,7 +170,7 @@ export default function HomeClient({ tools, settings }) {
           <h2>{settings.premiumHeadline}</h2>
           <p>{settings.premiumText}</p>
           {pro && (
-            <Link href="/premium" className="btn btn-violet btn-big">
+            <Link href="/premium" className="btn btn-white btn-big">
               See {pro.name} — {pricing.currencySymbol} {Number(pro.monthly).toLocaleString()}/month
             </Link>
           )}
@@ -85,25 +184,29 @@ export default function HomeClient({ tools, settings }) {
       </section>
 
       <section id="features">
-        <h2 className="section-title">Built to be trusted with real documents</h2>
+        <h2 className="section-title">Built to be trusted with <em>real documents</em></h2>
         <p className="section-sub">
           Contracts, invoices, theses, visa forms — the files people bring here matter.
           The site is designed around that.
         </p>
         <div className="features">
           <div className="feature">
+            <span className="tool-ic"><ToolIcon path="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6zM9 11.8l2.2 2.2 4-4.2" size={24} /></span>
             <h3>Private by design</h3>
             <p>Processing happens on your own machine, in your browser. There is no upload queue and no copy of your document on a server.</p>
           </div>
           <div className="feature">
+            <span className="tool-ic"><ToolIcon path="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.5 12.2l2.4 2.4 4.6-5" size={24} /></span>
             <h3>Honest tools</h3>
             <p>Every button does real work. Where a conversion is a best-effort approximation, the tool page says so before you start.</p>
           </div>
           <div className="feature">
+            <span className="tool-ic"><ToolIcon path="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2Z" size={24} /></span>
             <h3>Fast, even on big files</h3>
             <p>No waiting rooms. Pages are processed locally, so a 200-page report is usually done before a server upload would even finish.</p>
           </div>
           <div className="feature">
+            <span className="tool-ic"><ToolIcon path="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 3v5h-5M4 21v-5h5" size={24} /></span>
             <h3>Made for daily work</h3>
             <p>One consistent flow for every tool: drop a file, pick your options, download the result. Nothing new to learn each time.</p>
           </div>

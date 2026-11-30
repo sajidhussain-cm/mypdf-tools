@@ -59,18 +59,19 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
     <div className="tool-shell">
       {!hideDropzone && (
         <div
-          className={`dropzone${drag ? ' drag' : ''}`}
+          className={`dropzone${drag ? ' drag' : ''}${files.length > 0 ? ' has-files' : ''}`}
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
           onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
           onClick={() => inputRef.current?.click()}
           role="button" tabIndex={0}
-          onKeyDown={(e) => { if (e.key === 'Enter') inputRef.current?.click(); }}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click(); } }}
         >
           <div className="dz-ic"><ToolIcon path={tool.icon} size={28} /></div>
           <h2>Drop your {tool.multiple ? 'files' : 'file'} here</h2>
           <p>or click to browse — everything is processed on this device, nothing is uploaded.</p>
           <span className="btn btn-primary">Select {tool.multiple ? 'files' : 'a file'}</span>
+          <span className="dz-formats">{formatHint(tool.accept)}</span>
           <input
             ref={inputRef} type="file" hidden accept={tool.accept}
             multiple={tool.multiple}
@@ -83,6 +84,9 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
         <div className="file-list">
           {files.map((f) => (
             <div key={f.id} className="file-row">
+              <span className="file-ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v4h4" /></svg>
+              </span>
               <span className="fname">{f.name}</span>
               <span className="fsize">{formatSize(f.size)}</span>
               {tool.multiple && files.length > 1 && (
@@ -110,6 +114,9 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
         <div className="results">
           {outputs.map((o, i) => (
             <div key={i} className="result-row">
+              <span className="ok-ic">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5" /></svg>
+              </span>
               <span className="fname">{o.name}</span>
               <span className="fsize">{formatSize(o.bytes?.length ?? o.blob?.size)}</span>
               <span style={{ marginLeft: 'auto' }}>
@@ -123,6 +130,17 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
       )}
     </div>
   );
+}
+
+function formatHint(accept) {
+  if (!accept) return '';
+  if (accept === 'application/pdf') return 'PDF files';
+  if (accept.startsWith('image/')) return 'Image files — JPG, PNG, WebP and more';
+  if (accept.includes('wordprocessingml') || accept.includes('.doc')) return 'Word documents — .doc and .docx';
+  if (accept.includes('spreadsheetml') || accept.includes('.xls')) return 'Spreadsheets — .xls, .xlsx and .csv';
+  if (accept.includes('presentationml') || accept.includes('.pptx')) return 'Presentations — .pptx';
+  if (accept.includes('text/html')) return 'HTML files — .html and .htm';
+  return 'Supported files for this tool';
 }
 
 function friendlyError(e) {

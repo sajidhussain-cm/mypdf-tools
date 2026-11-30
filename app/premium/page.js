@@ -18,6 +18,7 @@ export default async function PremiumPage() {
       <div className="price-grid">
         {PRICING.tiers.map((tier) => (
           <article key={tier.id} className={`price-card${tier.featured ? ' featured' : ''}`}>
+            {tier.featured && <span className="price-flag">Most popular</span>}
             <h3>{tier.name}</h3>
             <div className="amount">
               {tier.monthly === 0 ? 'Free' : `${PRICING.currencySymbol} ${Number(tier.monthly).toLocaleString()}`}

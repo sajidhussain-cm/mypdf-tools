@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ToolPageClient from '../../../components/ToolPageClient';
 import PremiumGate from '../../../components/PremiumGate';
+import ToolIcon from '../../../components/ToolIcon';
 import { toolBySlug, TOOLS, categoryLabel } from '../../../lib/tools';
 import { getSettings, mergeTools } from '../../../lib/settings';
 
@@ -30,8 +31,13 @@ export default async function ToolPage({ params }) {
 
   return (
     <div className="wrap">
+      <Link href="/#tools" className="crumb">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H5m6 7-7-7 7-7" /></svg>
+        All tools
+      </Link>
       <section className="tool-head">
         <span className="cat-label">{categoryLabel(tool.category)}{isPremium ? ' · Pro' : ''}</span>
+        <span className="tool-ic"><ToolIcon path={tool.icon} size={30} /></span>
         <h1>{tool.name}</h1>
         <p>{tool.blurb}</p>
       </section>
