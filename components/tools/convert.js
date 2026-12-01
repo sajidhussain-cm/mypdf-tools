@@ -408,28 +408,33 @@ export function HtmlToPdf({ tool }) {
               onChange={async (e) => { const f = e.target.files[0]; if (f) setHtml(await f.text()); e.target.value = ''; }} />
             <ProcessButton working={working} disabled={!html.trim()}
               onClick={() => run(async () => {
-                const full = `<!doctype html><html><head><meta charset="utf-8"><style>
-                  body{font-family:Georgia,serif;color:#16302c;margin:36px;line-height:1.55;background:#fff}
-                  img{max-width:100%}</style></head><body>${html}</body></html>`;
-                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123">
-                  <foreignObject width="100%" height="100%">
-                    <div xmlns="http://www.w3.org/1999/xhtml">${full.replace(/<\/?html[^>]*>|<head>[\s\S]*?<\/head>/gi, '')}</div>
-                  </foreignObject></svg>`;
-                const img = new Image();
-                const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+                // Reduce a full document to its body markup (drop the
+                // doctype/head/scripts and the html/body wrappers), then
+                // photograph it in a real off-screen DOM node. The previous
+                // approach drew an SVG <foreignObject> snapshot to a canvas,
+                // which browsers refuse to export ("tainted canvas"), so the
+                // conversion could never produce a file.
+                let content = html
+                  .replace(/<!doctype[^>]*>/gi, '')
+                  .replace(/<head>[\s\S]*?<\/head>/gi, '')
+                  .replace(/<script[\s\S]*?<\/script>/gi, '');
+                const bodyMatch = content.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+                if (bodyMatch) content = bodyMatch[1];
+                content = content.replace(/<\/?(html|body)[^>]*>/gi, '');
+                const host = document.createElement('div');
+                host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;box-sizing:border-box;background:#fff;font-family:Georgia,serif;color:#16302c;line-height:1.55;padding:36px;';
+                host.innerHTML = content;
+                document.body.appendChild(host);
                 try {
-                  await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
-                  const canvas = document.createElement('canvas');
-                  canvas.width = 794 * 2; canvas.height = 1123 * 2;
-                  const ctx = canvas.getContext('2d');
-                  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-                  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                  const h2cModule = await import('../../lib/vendor/html2canvas.min.js');
+                  const html2canvas = h2cModule.default || h2cModule;
+                  const canvas = await html2canvas(host, { scale: 2, backgroundColor: '#ffffff', logging: false });
                   const { canvasToPngBytes } = await import('../../lib/pdfjs');
                   const { imagesToPdf } = await import('../../lib/pdfops');
                   const png = await canvasToPngBytes(canvas);
                   const bytes = await imagesToPdf([{ bytes: png, kind: 'png', width: canvas.width, height: canvas.height }], { fitPage: 'a4' });
                   return [{ name: 'webpage.pdf', bytes }];
-                } finally { URL.revokeObjectURL(url); }
+                } finally { host.remove(); }
               })}>
               Convert to PDF
             </ProcessButton>
