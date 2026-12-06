@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { getSettings } from '../../lib/settings';
 
 export async function generateMetadata() {
-  const settings = await getSettings();
-  return { title: `Premium — ${settings.siteName}` };
+  return { title: 'Premium' };
 }
 
 export default async function PremiumPage() {

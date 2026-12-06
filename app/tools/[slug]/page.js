@@ -13,8 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const tool = toolBySlug(params.slug);
   if (!tool) return {};
-  const settings = await getSettings();
-  return { title: `${tool.name} — Free Online | ${settings.siteName}`, description: tool.blurb };
+  return { title: `${tool.name} — Free Online`, description: tool.blurb };
 }
 
 export default async function ToolPage({ params }) {
