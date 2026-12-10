@@ -1,5 +1,5 @@
 'use client';
-import { MergePdf, SplitPdf, OrganizePdf, RotatePdf, CropPdf, CompressPdf, RepairPdf } from './organize';
+import { MergePdf, SplitPdf, SmartSplit, OrganizePdf, RotatePdf, CropPdf, CompressPdf, RepairPdf } from './organize';
 import {
   PdfToJpg, JpgToPdf, PdfToWord, WordToPdf, PdfToExcel, ExcelToPdf,
   PdfToPowerpoint, PowerpointToPdf, HtmlToPdf, ScanToPdf,
@@ -11,6 +11,7 @@ import { OcrPdf, ComparePdf, PdfToMarkdown } from './intelligence';
 export const TOOL_COMPONENTS = {
   'merge-pdf': MergePdf,
   'split-pdf': SplitPdf,
+  'smart-split': SmartSplit,
   'organize-pdf': OrganizePdf,
   'rotate-pdf': RotatePdf,
   'crop-pdf': CropPdf,

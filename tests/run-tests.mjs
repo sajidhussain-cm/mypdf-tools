@@ -7,6 +7,7 @@ import {
   compressStructure, addPageNumbers, addTextWatermark, imagesToPdf,
   addTextItems, addShapes, placeSignature, redactCover, imagesPdfFromJpegs,
   listFormFields, fillFormFields, createFormFields, loadPdfLenient,
+  detectSmartSplitPoints, slugifyTitle,
 } from '../lib/pdfops.js';
 import { buildDocx } from '../lib/docx.js';
 
@@ -179,6 +180,60 @@ await test('text extraction (pdf.js): reads sample text', async () => {
   const tc = await page.getTextContent();
   const text = tc.items.map((i) => i.str).join(' ');
   assert(text.includes('Alpha page one'), `extracted: ${text.slice(0, 60)}`);
+});
+
+await test('smart split: chapter + numbered + caps headings detected', async () => {
+  const pages = [
+    { page: 1, text: 'My Book\nContents\n1 Introduction 3' },
+    { page: 2, text: 'Introduction\nSome body text here.\nMore body text.' },
+    { page: 3, text: 'Body continues.\nStill the same chapter.' },
+    { page: 4, text: 'Chapter 2 Methods\nHow we did it.' },
+    { page: 5, text: '2.1 Data collection\nDetails follow here.' },
+    { page: 6, text: 'RESULTS\nThe numbers came out well.' },
+    { page: 7, text: 'Conclusion\nWrapping up now.' },
+  ];
+  const pts = detectSmartSplitPoints(pages);
+  assert(pts.length === 3, `got ${pts.length}: ${JSON.stringify(pts)}`);
+  assert(pts[0].startPage === 4 && pts[0].title === 'Chapter 2 Methods', `first: ${JSON.stringify(pts[0])}`);
+  assert(pts[1].startPage === 5 && pts[1].title === '2.1 Data collection', `second: ${JSON.stringify(pts[1])}`);
+  assert(pts[2].startPage === 6 && pts[2].title === 'Results', `third: ${JSON.stringify(pts[2])}`);
+});
+
+await test('smart split: no headings means no breaks', async () => {
+  const pages = [
+    { page: 1, text: 'Once upon a time there was a long report.' },
+    { page: 2, text: 'The story continues with plain body text.' },
+    { page: 3, text: 'And it ends here without any headings at all.' },
+  ];
+  assert(detectSmartSplitPoints(pages).length === 0, 'expected no breaks');
+});
+
+await test('smart split: ranges from detected breaks split a real PDF', async () => {
+  const pages = [
+    { page: 1, text: 'Cover page' },
+    { page: 2, text: 'Chapter 1 Start\nBody.' },
+    { page: 3, text: 'Body.' },
+    { page: 4, text: 'Chapter 2 Next\nBody.' },
+  ];
+  const pts = detectSmartSplitPoints(pages);
+  assert(pts.length === 2, `got ${pts.length}`);
+  const starts = [1, ...pts.map((p) => p.startPage)];
+  const ranges = starts.map((a, i) => {
+    const b = i + 1 < starts.length ? starts[i + 1] - 1 : 4;
+    return a === b ? `${a}` : `${a}-${b}`;
+  }).join(',');
+  const doc = await makePdf(['p1', 'p2', 'p3', 'p4']);
+  const parts = await splitPdf(new Uint8Array(await doc), ranges);
+  assert(parts.length === 3, `got ${parts.length} parts`);
+  assert((await loadPdfLenient(parts[0])).getPageCount() === 1);
+  assert((await loadPdfLenient(parts[1])).getPageCount() === 2);
+  assert((await loadPdfLenient(parts[2])).getPageCount() === 1);
+});
+
+await test('smart split: slugifyTitle', async () => {
+  assert(slugifyTitle('2.1 Data Collection!') === '2-1-data-collection');
+  assert(slugifyTitle('Chapter 2 Methods') === 'chapter-2-methods');
+  assert(slugifyTitle('') === 'section');
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

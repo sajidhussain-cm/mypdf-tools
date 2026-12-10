@@ -4,7 +4,7 @@ import ToolShell, { readBytes } from '../ToolShell';
 import { Chips, Field, ProcessButton } from './ui';
 import {
   mergePdfs, splitPdf, organizePdf, rotatePdf, cropPdf, repairPdf,
-  compressStructure,
+  compressStructure, detectSmartSplitPoints, slugifyTitle,
 } from '../../lib/pdfops';
 import { baseName } from '../../lib/download';
 
@@ -66,6 +66,117 @@ export function SplitPdf({ tool }) {
           </ProcessButton>
         </div>
       )}
+    </ToolShell>
+  );
+}
+
+export function SmartSplit({ tool }) {
+  const [sections, setSections] = useState(null); // null = analyzing, [] = none found
+  const [total, setTotal] = useState(0);
+  const [checked, setChecked] = useState({});
+  const [everyN, setEveryN] = useState(10);
+  const [srcName, setSrcName] = useState('');
+  const loadedFor = useRef(null);
+
+  return (
+    <ToolShell tool={tool}>
+      {({ files, run, working }) => {
+        const file = files[0];
+        // Read headings when a new file arrives
+        useEffect(() => {
+          if (!file || loadedFor.current === file.id) return;
+          loadedFor.current = file.id;
+          setSrcName(file.name);
+          setSections(null); setTotal(0); setChecked({});
+          (async () => {
+            const { extractText } = await import('../../lib/pdfjs');
+            const bytes = await readBytes(file);
+            const { pages, numPages } = await extractText(bytes);
+            const pts = detectSmartSplitPoints(pages.map((p) => ({ page: p.page, text: p.text })));
+            setTotal(numPages);
+            setSections(pts);
+            setChecked(Object.fromEntries(pts.map((p) => [p.startPage, true])));
+          })().catch(() => { setSections([]); });
+        }, [file]);
+
+        const chosen = (sections || []).filter((s) => checked[s.startPage])
+          .map((s) => s.startPage).sort((a, b) => a - b);
+
+        const splitInto = async () => {
+          const bytes = await readBytes(files[0]);
+          let starts;
+          let names;
+          if (sections && sections.length && chosen.length) {
+            starts = [1, ...chosen.filter((p) => p > 1)];
+            names = starts.map((st, i) => {
+              if (i === 0) return '01-start';
+              const sec = sections.find((s) => s.startPage === st);
+              return `${String(i + 1).padStart(2, '0')}-${slugifyTitle(sec ? sec.title : 'section')}`;
+            });
+          } else {
+            // Fallback: no headings found — split every N pages.
+            const n = Math.max(1, everyN || 10);
+            starts = [];
+            for (let p = 1; p <= total; p += n) starts.push(p);
+            names = starts.map((_, i) => `${String(i + 1).padStart(2, '0')}-pages`);
+          }
+          const ranges = [];
+          for (let i = 0; i < starts.length; i++) {
+            const a = starts[i];
+            const b = i + 1 < starts.length ? starts[i + 1] - 1 : total;
+            if (a <= b) ranges.push(a === b ? `${a}` : `${a}-${b}`);
+          }
+          if (!ranges.length) throw new Error('Nothing to split — this file has a single page.');
+          const parts = await splitPdf(bytes, ranges.join(','));
+          if (!parts.length) throw new Error('No sections matched.');
+          const base = baseName(srcName);
+          if (parts.length === 1) return [{ name: `${base}-${names[0]}.pdf`, bytes: parts[0] }];
+          const JSZip = (await import('jszip')).default;
+          const zip = new JSZip();
+          parts.forEach((p, i) => zip.file(`${base}-${names[i] || `part-${i + 1}`}.pdf`, p));
+          const blob = await zip.generateAsync({ type: 'blob' });
+          return [{ name: `${base}-smart-split.zip`, blob, type: 'application/zip' }];
+        };
+
+        return (
+          <div className="panel">
+            {!file && <p style={{ margin: 0, color: 'var(--ink-soft)' }}>Add a PDF — its chapters and headings are read on your device, nothing is uploaded.</p>}
+            {file && sections === null && <p style={{ margin: 0, color: 'var(--ink-soft)' }}>Reading headings…</p>}
+            {file && sections && sections.length === 0 && (
+              <>
+                <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
+                  No chapter or heading breaks were found in this file — it may be scanned images
+                  or use plain formatting. You can still split it into even chunks:
+                </p>
+                <Field label="Split every N pages">
+                  <input type="number" min="1" max={Math.max(1, total)} value={everyN} onChange={(e) => setEveryN(Math.max(1, +e.target.value || 1))} />
+                </Field>
+              </>
+            )}
+            {file && sections && sections.length > 0 && (
+              <>
+                <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
+                  Found {sections.length} section{sections.length === 1 ? '' : 's'} in {total} pages. Untick any break you do not want:
+                </p>
+                <div style={{ display: 'grid', gap: 6 }}>
+                  {sections.map((s) => (
+                    <label key={s.startPage} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: '.93rem', cursor: 'pointer' }}>
+                      <input type="checkbox" checked={!!checked[s.startPage]}
+                        onChange={(e) => setChecked((c) => ({ ...c, [s.startPage]: e.target.checked }))} />
+                      <span style={{ color: 'var(--ink-soft)', minWidth: 52 }}>Page {s.startPage}</span>
+                      <span>{s.title}</span>
+                    </label>
+                  ))}
+                </div>
+              </>
+            )}
+            <ProcessButton working={working} disabled={!files.length || (sections !== null && sections.length > 0 && !chosen.length)}
+              onClick={() => run(splitInto)}>
+              {sections && sections.length > 0 ? `Split into ${Math.max(1, chosen.length + (chosen[0] > 1 ? 1 : 0))} file${chosen.length > 0 ? 's' : ''}` : 'Split PDF'}
+            </ProcessButton>
+          </div>
+        );
+      }}
     </ToolShell>
   );
 }
