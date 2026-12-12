@@ -96,6 +96,62 @@ export function JpgToPdf({ tool }) {
   );
 }
 
+// The HEIC decoder (libheif compiled to JS, ~1.3 MB) is vendored under
+// public/vendor and loaded on demand so no other page pays for it.
+let heicDecoderPromise = null;
+function loadHeicDecoder() {
+  if (window.heic2any) return Promise.resolve(window.heic2any);
+  if (!heicDecoderPromise) {
+    heicDecoderPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '/vendor/heic2any.min.js';
+      script.onload = () => (window.heic2any ? resolve(window.heic2any) : reject(new Error('HEIC decoder failed to start.')));
+      script.onerror = () => reject(new Error('HEIC decoder could not be loaded. Check your connection and try again.'));
+      document.head.appendChild(script);
+    });
+  }
+  return heicDecoderPromise;
+}
+
+export function HeicToPdf({ tool }) {
+  const [fit, setFit] = useState('image');
+  return (
+    <ToolShell tool={tool}>
+      {({ files, run, working }) => (
+        <div className="panel">
+          <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
+            iPhone and iPad photos are saved as HEIC, which many computers and websites cannot
+            open. Add one or more HEIC photos and they are converted right here in your browser —
+            nothing is uploaded — into a single PDF, one photo per page.
+          </p>
+          <Field label="Page size">
+            <Chips value={fit} onChange={setFit} options={[
+              { value: 'image', label: 'Fit to image' },
+              { value: 'a4', label: 'A4 pages' },
+            ]} />
+          </Field>
+          <ProcessButton working={working} disabled={!files.length}
+            onClick={() => run(async (prog) => {
+              const heic2any = await loadHeicDecoder();
+              const { imagesToPdf } = await import('../../lib/pdfops');
+              const imgs = [];
+              for (let i = 0; i < files.length; i++) {
+                const converted = await heic2any({ blob: files[i].file, toType: 'image/jpeg', quality: 0.92 });
+                const jpeg = Array.isArray(converted) ? converted[0] : converted;
+                imgs.push(await imageToEmbeddable(new File([jpeg], 'photo.jpg', { type: 'image/jpeg' })));
+                prog(((i + 1) / files.length) * 80);
+              }
+              const bytes = await imagesToPdf(imgs, { fitPage: fit });
+              return [{ name: files.length === 1 ? `${baseName(files[0].name)}.pdf` : 'heic-photos.pdf', bytes }];
+            })}>
+            Create PDF
+          </ProcessButton>
+        </div>
+      )}
+    </ToolShell>
+  );
+}
+
 export function PdfToWord({ tool }) {
   return (
     <ToolShell tool={tool}>

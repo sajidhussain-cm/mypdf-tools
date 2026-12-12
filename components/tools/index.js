@@ -1,7 +1,7 @@
 'use client';
 import { MergePdf, SplitPdf, SmartSplit, OrganizePdf, RotatePdf, CropPdf, CompressPdf, RepairPdf } from './organize';
 import {
-  PdfToJpg, JpgToPdf, PdfToWord, WordToPdf, PdfToExcel, ExcelToPdf,
+  PdfToJpg, JpgToPdf, HeicToPdf, PdfToWord, WordToPdf, PdfToExcel, ExcelToPdf,
   PdfToPowerpoint, PowerpointToPdf, HtmlToPdf, ScanToPdf,
 } from './convert';
 import { EditPdf, WatermarkPdf, PageNumbers, SignPdf, PdfForms, RedactPdf } from './edit';
@@ -19,6 +19,7 @@ export const TOOL_COMPONENTS = {
   'repair-pdf': RepairPdf,
   'pdf-to-jpg': PdfToJpg,
   'jpg-to-pdf': JpgToPdf,
+  'heic-to-pdf': HeicToPdf,
   'pdf-to-word': PdfToWord,
   'word-to-pdf': WordToPdf,
   'pdf-to-excel': PdfToExcel,
