@@ -14,6 +14,17 @@ export async function generateMetadata() {
       template: `%s | ${settings.siteName}`,
     },
     description: settings.description,
+    openGraph: {
+      title: `${settings.siteName} — Free Online PDF Tools`,
+      description: settings.description,
+      type: 'website',
+      siteName: settings.siteName,
+    },
+    twitter: {
+      card: 'summary',
+      title: `${settings.siteName} — Free Online PDF Tools`,
+      description: settings.description,
+    },
     icons: {
       icon: [
         { url: '/favicon.svg', type: 'image/svg+xml' },
