@@ -15,6 +15,15 @@ export default function Header({ siteName = SITE_NAME }) {
           <Link href="/#tools">Edit</Link>
           <Link href="/premium">Pricing</Link>
         </nav>
+        <details className="mobile-menu">
+          <summary aria-label="Open menu">☰ Menu</summary>
+          <nav className="mobile-menu-panel" aria-label="Site">
+            <Link href="/#tools">All tools</Link>
+            <Link href="/premium">Pricing</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </nav>
+        </details>
         <div className="header-actions">
           <Link href="/premium" className="btn btn-ghost">Sign in</Link>
           <Link href="/premium" className="btn btn-violet">Go Premium</Link>

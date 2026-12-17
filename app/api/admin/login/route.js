@@ -4,15 +4,30 @@ import {
   passwordMatches,
   sessionToken,
 } from "../../../../lib/admin-auth";
+import {
+  loginClientKey,
+  loginBlocked,
+  recordLoginFailure,
+  clearLoginFailures,
+} from "../../../../lib/login-rate-limit";
 
 export async function POST(request) {
+  const clientKey = loginClientKey(request);
+  if (loginBlocked(clientKey)) {
+    return NextResponse.json(
+      { error: "Too many failed attempts. Wait 15 minutes and try again." },
+      { status: 429 }
+    );
+  }
   const body = await request.json().catch(() => ({}));
   if (!(await passwordMatches(body?.password))) {
+    recordLoginFailure(clientKey);
     return NextResponse.json(
       { error: "That password did not match. Try again." },
       { status: 401 }
     );
   }
+  clearLoginFailures(clientKey);
   const res = NextResponse.json({ ok: true });
   res.cookies.set(ADMIN_COOKIE, await sessionToken(), {
     httpOnly: true,
