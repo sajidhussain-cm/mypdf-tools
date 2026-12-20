@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site';
 import Link from 'next/link';
 
 export function generateMetadata() {
@@ -5,6 +6,7 @@ export function generateMetadata() {
     title: 'Terms of Use',
     description:
       'The terms that apply when you use MyPDF Tools — free online PDF tools that run in your browser.',
+    alternates: { canonical: `${SITE_URL}/terms` },
   };
 }
 

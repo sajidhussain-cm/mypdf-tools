@@ -1,8 +1,17 @@
 import Link from 'next/link';
 import { getSettings } from '../../lib/settings';
+import { SITE_URL } from '../../lib/site';
 
 export async function generateMetadata() {
-  return { title: 'Premium' };
+  const settings = await getSettings();
+  const description = `Go beyond the free tools: OCR, Compare PDF, AI Summarizer, Translate PDF, PDF/A archiving, form building and bigger files with batch processing on ${settings.siteName}.`;
+  return {
+    title: 'Premium',
+    description,
+    alternates: { canonical: `${SITE_URL}/premium` },
+    openGraph: { title: `Premium | ${settings.siteName}`, description, url: `${SITE_URL}/premium`, type: 'website', siteName: settings.siteName, locale: 'en_US', images: [{ url: '/opengraph-image', width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', images: ['/twitter-image'], title: `Premium | ${settings.siteName}`, description },
+  };
 }
 
 export default async function PremiumPage() {

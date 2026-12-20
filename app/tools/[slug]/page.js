@@ -5,6 +5,7 @@ import PremiumGate from '../../../components/PremiumGate';
 import ToolIcon from '../../../components/ToolIcon';
 import { toolBySlug, TOOLS, categoryLabel } from '../../../lib/tools';
 import { getSettings, mergeTools } from '../../../lib/settings';
+import { SITE_URL } from '../../../lib/site';
 
 export function generateStaticParams() {
   return TOOLS.map((t) => ({ slug: t.slug }));
@@ -13,7 +14,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const tool = toolBySlug(params.slug);
   if (!tool) return {};
-  return { title: `${tool.name} — Free Online`, description: tool.blurb };
+  const settings = await getSettings();
+  const premium = tool.premium || tool.premiumOnly;
+  const title = premium ? `${tool.name} Online` : `${tool.name} — Free Online`;
+  const description = `${tool.blurb} ${premium ? 'Part of' : 'Free, no sign-up,'} ${settings.siteName} — it runs entirely in your browser, so your files never leave your device.`;
+  const url = `${SITE_URL}/tools/${tool.slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: `${title} | ${settings.siteName}`, description, url, type: 'website', siteName: settings.siteName, locale: 'en_US', images: [{ url: '/opengraph-image', width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', images: ['/twitter-image'], title: `${title} | ${settings.siteName}`, description },
+  };
 }
 
 export default async function ToolPage({ params }) {
@@ -22,14 +34,53 @@ export default async function ToolPage({ params }) {
   const settings = await getSettings();
   const merged = mergeTools(settings);
   const tool = merged.find((t) => t.slug === params.slug);
-  const related = merged
-    .filter((t) => t.enabled && t.category === tool.category && t.slug !== tool.slug)
-    .slice(0, 4);
+  const sameCategory = merged.filter(
+    (t) => t.enabled && t.category === tool.category && t.slug !== tool.slug,
+  );
+  const fillers = merged.filter(
+    (t) => t.enabled && t.category !== tool.category && t.slug !== tool.slug,
+  );
+  const related = [...sameCategory, ...fillers].slice(0, 4);
   const isPremium = tool.premium || tool.premiumOnly;
   const gated = Boolean(tool.premiumOnly || tool.premium);
 
+  const pageUrl = `${SITE_URL}/tools/${tool.slug}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        '@id': `${pageUrl}#app`,
+        name: `${tool.name} — ${settings.siteName}`,
+        url: pageUrl,
+        description: tool.blurb,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Any (web browser)',
+        browserRequirements: 'Requires JavaScript. Files are processed locally in the browser.',
+        inLanguage: 'en',
+        isAccessibleForFree: !isPremium,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        ...(isPremium
+          ? {}
+          : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' } }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: settings.siteName, item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'All tools', item: `${SITE_URL}/#tools` },
+          { '@type': 'ListItem', position: 3, name: tool.name, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link href="/#tools" className="crumb">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H5m6 7-7-7 7-7" /></svg>
         All tools

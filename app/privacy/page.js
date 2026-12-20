@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site';
 import Link from 'next/link';
 
 export function generateMetadata() {
@@ -5,6 +6,7 @@ export function generateMetadata() {
     title: 'Privacy Policy',
     description:
       'How MyPDF Tools handles your information. Every tool runs in your browser — your files are never uploaded to a server.',
+    alternates: { canonical: `${SITE_URL}/privacy` },
   };
 }
 
