@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // Every admin editor uses this one hook so they all share the document.
 export function useSettings() {
   const [settings, setSettings] = useState(null);
-  const [meta, setMeta] = useState(null); // { source, usingDefaultPassword }
+  const [meta, setMeta] = useState(null); // { source, adminPasswordConfigured }
   const [loadError, setLoadError] = useState("");
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -26,7 +26,7 @@ export function useSettings() {
         setSettings(data.settings);
         setMeta({
           source: data.source,
-          usingDefaultPassword: data.usingDefaultPassword,
+          adminPasswordConfigured: data.adminPasswordConfigured,
         });
       })
       .catch((e) => active && setLoadError(e.message || "Could not load settings."));

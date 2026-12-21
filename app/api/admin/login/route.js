@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE,
+  isAdminPasswordConfigured,
   passwordMatches,
   sessionToken,
 } from "../../../../lib/admin-auth";
@@ -12,6 +13,12 @@ import {
 } from "../../../../lib/login-rate-limit";
 
 export async function POST(request) {
+  if (!isAdminPasswordConfigured()) {
+    return NextResponse.json(
+      { error: "Admin login is not configured." },
+      { status: 503 }
+    );
+  }
   const clientKey = loginClientKey(request);
   if (loginBlocked(clientKey)) {
     return NextResponse.json(

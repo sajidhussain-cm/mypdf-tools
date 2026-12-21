@@ -116,10 +116,9 @@ No top bar, no shared templates.
 login page; the cookie is an HMAC token keyed by the password, so
 changing the password signs everyone out). The password comes from the
 **`ADMIN_PASSWORD`** environment variable — set it in `.env.local`
-locally or in Vercel → Project → Settings → Environment Variables. Until
-it is set, a documented local-development default (`mypdf-admin`) is
-used so the panel works out of the box, and the Overview page shows a
-warning banner until a real password is set. See `.env.example`.
+locally or in Vercel → Project → Settings → Environment Variables. There
+is no default password: if it is not set, admin login is disabled. See
+`.env.example`.
 
 **What it controls & how the site reads it.** All edits land in one
 settings document (`lib/settings.js`): brand text, hero copy, Premium
@@ -148,7 +147,7 @@ no code changes — the next save goes to the database.
 admin pages and 3 admin API routes; middleware compiled). Tool tests
 still pass 20/20. A live smoke test against `next start` confirmed:
 unauthenticated `/admin` redirects to login, wrong password → 401,
-default-password login → session cookie, settings GET/PUT round-trip,
+configured-password login → session cookie, settings GET/PUT round-trip,
 and — after saving a renamed site, a disabled tool, a Premium-gated tool
 and a changed Pro price to the local store — all four changes appeared
 on the public homepage, tool pages and /premium within ~60 seconds.

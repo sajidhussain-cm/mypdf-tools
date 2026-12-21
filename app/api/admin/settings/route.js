@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import {
   ADMIN_COOKIE,
   isValidSessionToken,
-  isDefaultPasswordInUse,
+  isAdminPasswordConfigured,
 } from "../../../../lib/admin-auth";
 import { getSettingsFresh, saveSettings } from "../../../../lib/settings";
 
@@ -13,7 +13,7 @@ async function authed() {
 }
 
 // GET — the full settings document for the admin editors, plus where it
-// is stored and whether the default password is still in use.
+// is stored and whether an admin password is configured.
 export async function GET() {
   if (!(await authed())) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
@@ -22,7 +22,7 @@ export async function GET() {
   return NextResponse.json({
     settings,
     source,
-    usingDefaultPassword: isDefaultPasswordInUse(),
+    adminPasswordConfigured: isAdminPasswordConfigured(),
   });
 }
 

@@ -29,8 +29,8 @@ See `BUILD-REPORT.md` for the tool-by-tool status and test results.
 `/admin` — sign in with the admin password to change the site name,
 homepage wording, Premium pricing and which tools are live or
 Premium-gated, without touching code. Set the password with the
-`ADMIN_PASSWORD` environment variable (see `.env.example`); until then
-the local-development default `mypdf-admin` applies. Settings save to
+`ADMIN_PASSWORD` environment variable (see `.env.example`). There is
+no default password: if it is not set, admin login is disabled. Settings save to
 Supabase when it is connected, otherwise to `data/settings.json`. Full
 details in `BUILD-REPORT.md` → "Admin panel".
 

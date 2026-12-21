@@ -27,13 +27,12 @@ export default function Overview() {
         the public site within about a minute.
       </p>
 
-      {meta?.usingDefaultPassword && (
+      {meta && !meta.adminPasswordConfigured && (
         <div className="padm-warn" role="note">
-          <b>This panel is still using the local default password.</b> Set a real one
-          before going live: add <code>ADMIN_PASSWORD</code> to the site&apos;s
-          environment variables (locally, in a <code>.env.local</code> file) and
-          restart. The default only exists so the panel works out of the box during
-          development.
+          <b>Admin login is disabled.</b> Set <code>ADMIN_PASSWORD</code> in
+          the site&apos;s environment variables (locally, in a{" "}
+          <code>.env.local</code> file) and restart or redeploy. There is no
+          default password.
         </div>
       )}
 
