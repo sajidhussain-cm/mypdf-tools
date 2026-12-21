@@ -21,6 +21,7 @@ export default function HomeClient({ tools, settings }) {
   const pricing = settings.pricing;
   const pro = pricing.tiers.find((t) => t.id === 'pro') || pricing.tiers[1];
   const mergeTool = tools.find((t) => t.slug === 'merge-pdf');
+  const freeCount = tools.filter((t) => !t.premium && !t.premiumOnly).length;
 
   const quickSearch = (word) => {
     setQuery(word);
@@ -30,7 +31,7 @@ export default function HomeClient({ tools, settings }) {
   return (
     <div className="wrap">
       <section className="hero">
-        <span className="hero-eyebrow"><i />{tools.length} tools · 100% in your browser</span>
+        <span className="hero-eyebrow"><i />{tools.length} tools · {freeCount} free · 100% in your browser</span>
         <h1>{settings.heroHeadline} <em>{settings.heroAccent}</em></h1>
         <p>{settings.heroSubtext}</p>
         <div className="hero-search">
@@ -49,7 +50,7 @@ export default function HomeClient({ tools, settings }) {
         <div className="hero-points">
           <span>No sign-up to start</span>
           <span>Files stay on your device</span>
-          <span>Free everyday tools</span>
+          <span>{freeCount} free everyday tools</span>
         </div>
 
         <div className="hero-frame-zone">
@@ -63,9 +64,9 @@ export default function HomeClient({ tools, settings }) {
           </span>
           <div className="app-frame" role="img" aria-label="Preview of the Merge PDF tool: three PDF files combined into one merged file, ready to download.">
             <div className="app-frame-bar" aria-hidden="true">
-              <span className="dot" style={{ background: '#f3b8cd' }} />
-              <span className="dot" style={{ background: '#d9c6d0' }} />
-              <span className="dot" style={{ background: '#c5b3e6' }} />
+              <span className="dot" style={{ background: '#e9dee4' }} />
+              <span className="dot" style={{ background: '#e9dee4' }} />
+              <span className="dot" style={{ background: '#f6c9da' }} />
               <span className="app-frame-title">
                 {mergeTool && <span className="tool-ic"><ToolIcon path={mergeTool.icon} size={15} /></span>}
                 Merge PDF

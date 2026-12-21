@@ -82,8 +82,8 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .btn-primary:active { transform: translateY(1px); box-shadow: none; }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--brand-2); color: var(--brand); transform: translateY(-1px); }
-.btn-violet { background: var(--violet); color: #fff; }
-.btn-violet:hover { background: var(--violet-deep); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(94, 53, 177, .28); }
+.btn-violet { background: var(--brand-ink); color: #fff; }
+.btn-violet:hover { background: var(--brand-2); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(216, 27, 96, .28); }
 .btn-violet:active { transform: translateY(1px); box-shadow: none; }
 .btn-white { background: #fff; color: var(--brand-ink); }
 .btn-white:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, .22); }
@@ -91,7 +91,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
 
 /* ── Hero ───────────────────────────────────────────── */
-.hero { padding: 58px 0 8px; text-align: center; }
+.hero { padding: 68px 0 8px; text-align: center; }
 .hero > * { animation: rise-in .6s ease backwards; }
 .hero > *:nth-child(2) { animation-delay: .05s; }
 .hero > *:nth-child(3) { animation-delay: .1s; }
@@ -131,7 +131,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .hero-points span::before { content: "✓"; color: var(--brand-2); font-weight: 700; margin-right: 6px; }
 
 /* Hero product preview — the Merge tool, drawn as live UI. */
-.hero-frame-zone { position: relative; max-width: 900px; margin: 44px auto 0; animation: rise-in .7s .25s ease backwards; }
+.hero-frame-zone { position: relative; max-width: 900px; margin: 52px auto 0; animation: rise-in .7s .25s ease backwards; }
 .app-frame {
   background: #fff; border: 1px solid var(--line); border-radius: 22px;
   box-shadow: var(--shadow-frame); overflow: hidden; text-align: left;
@@ -144,8 +144,8 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .app-frame-title { margin-left: 6px; font-size: .9rem; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
 .app-frame-title .tool-ic { width: 26px; height: 26px; border-radius: 8px; }
 .app-frame-title .badge-pro { margin-left: 2px; }
-.app-frame-live { margin-left: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); display: inline-flex; align-items: center; gap: 7px; }
-.app-frame-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--violet); }
+.app-frame-live { margin-left: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink); display: inline-flex; align-items: center; gap: 7px; }
+.app-frame-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
 .app-frame-body { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 30px 26px 26px; flex-wrap: wrap; }
 .doc-page {
   width: 104px; flex: none; background: #fff; border: 1px solid var(--line-strong);
@@ -160,7 +160,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .doc-page.out .ln { background: #f3b8cd; }
 .doc-page.out .fname { color: var(--brand-ink); }
 .frame-op { font-size: 1.25rem; font-weight: 700; color: var(--brand); flex: none; }
-.frame-arrow { color: var(--violet); flex: none; display: grid; place-items: center; }
+.frame-arrow { color: var(--brand); flex: none; display: grid; place-items: center; }
 .app-frame-foot {
   display: flex; align-items: center; gap: 14px;
   padding: 14px 18px; border-top: 1px solid var(--line);
@@ -176,11 +176,11 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 }
 .frame-badge svg { color: var(--brand); flex: none; }
 .frame-badge.b1 { top: -13px; right: -14px; }
-.frame-badge.b2 { bottom: 72px; left: -14px; color: var(--violet-deep); }
-.frame-badge.b2 svg { color: var(--violet); }
+.frame-badge.b2 { bottom: 72px; left: -14px; color: var(--ink); }
+.frame-badge.b2 svg { color: var(--brand); }
 
 /* ── Category tabs & grid ───────────────────────────── */
-.tools-head { text-align: center; margin: 54px 0 4px; }
+.tools-head { text-align: center; margin: 68px 0 4px; }
 .tools-head h2 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 650; color: var(--ink); margin: 0 0 8px; }
 .tools-head h2 em { font-style: italic; color: var(--brand); }
 .tools-head p { color: var(--ink-soft); margin: 0 auto; max-width: 520px; line-height: 1.55; }
@@ -214,7 +214,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .tool-card p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; flex: 1; }
 .badge-pro {
   font-size: .64rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
-  background: var(--violet); color: #fff; border-radius: 999px; padding: 3px 8px;
+  background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 8px;
 }
 .cat-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-2); }
 .empty-note { text-align: center; color: var(--ink-soft); padding: 40px 0 60px; font-size: 1rem; }
@@ -236,7 +236,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 /* ── Bands ──────────────────────────────────────────── */
 .premium-band {
   margin: 64px 0; border-radius: 22px; padding: 44px;
-  background: linear-gradient(120deg, #4527a0 0%, #7b1e63 52%, #d81b60 100%);
+  background: var(--brand-ink);
   color: #ffffff; display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center;
 }
 .premium-band h2 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 12px; font-weight: 650; }
@@ -369,7 +369,7 @@ a.chip:hover { border-color: var(--brand-2); color: var(--brand); background: va
 .price-card.featured { border: 2px solid var(--brand-2); box-shadow: var(--shadow); }
 .price-flag {
   position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
-  background: var(--violet); color: #fff; font-size: .7rem; font-weight: 800;
+  background: var(--brand-ink); color: #fff; font-size: .7rem; font-weight: 800;
   letter-spacing: .09em; text-transform: uppercase; border-radius: 999px; padding: 5px 13px; white-space: nowrap;
 }
 .price-card h3 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; color: var(--ink); }
@@ -382,7 +382,7 @@ a.chip:hover { border-color: var(--brand-2); color: var(--brand); background: va
   max-width: 640px; margin: 30px auto 70px; text-align: center; background: var(--card);
   border: 1px solid var(--line); border-radius: 20px; padding: 44px 34px;
 }
-.gate .lock-ic { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: #ede7f6; color: var(--violet-deep); display: grid; place-items: center; }
+.gate .lock-ic { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: var(--brand-tint); color: var(--brand-ink); display: grid; place-items: center; }
 .gate h2 { font-family: var(--font-display); color: var(--ink); margin: 0 0 10px; }
 .gate p { color: var(--ink-soft); line-height: 1.6; margin: 0 auto 22px; max-width: 440px; }
 
@@ -396,6 +396,12 @@ a.chip:hover { border-color: var(--brand-2); color: var(--brand); background: va
 
 @media (max-width: 640px) {
   .hero { padding-top: 40px; }
+  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tool-card { padding: 14px; gap: 7px; }
+  .tool-card .tool-ic { width: 36px; height: 36px; border-radius: 10px; }
+  .tool-card h3 { font-size: .95rem; }
+  .tool-card p { font-size: .83rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero-points { gap: 10px 16px; font-size: .85rem; }
   .frame-badge.b1 { right: 10px; top: -40px; }
   .app-frame-live { display: none; }
   .frame-badge.b2 { display: none; }
