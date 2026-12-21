@@ -2,6 +2,7 @@
 import { useCallback, useRef, useState } from 'react';
 import ToolIcon from './ToolIcon';
 import { downloadBytes, formatSize } from '../lib/download';
+import { MAX_TOTAL_BYTES, formatLimit, validateFile } from '../lib/file-validation';
 
 // Shared shell for every tool page: dropzone → file list → (tool controls)
 // → progress → results with download buttons. Tool-specific UI is rendered
@@ -17,18 +18,35 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
   const idRef = useRef(0);
 
   const addFiles = useCallback((fileList) => {
+    // Type + size are checked here so drag-and-drop gets the same
+    // protection as the file picker (whose accept filter a drop bypasses).
+    // Accepted files are still added when others are rejected, and every
+    // rejection is explained in plain words.
     const incoming = [...fileList];
-    setFiles((prev) => {
-      const base = tool.multiple ? prev : [];
+    const accepted = [];
+    const problems = [];
+    for (const f of incoming) {
+      const problem = validateFile(f, tool.accept);
+      if (problem) problems.push(problem);
+      else accepted.push(f);
+      if (!tool.multiple && accepted.length) break;
+    }
+    if (accepted.length) {
+      const base = tool.multiple ? files : [];
+      let total = base.reduce((sum, f) => sum + f.size, 0);
       const next = [...base];
-      for (const f of incoming) {
+      for (const f of accepted) {
+        if (total + f.size > MAX_TOTAL_BYTES) {
+          problems.push(`"${f.name}" was not added — together these files would pass the ${formatLimit(MAX_TOTAL_BYTES)} safety limit for in-browser processing.`);
+          continue;
+        }
+        total += f.size;
         next.push({ id: ++idRef.current, file: f, name: f.name, size: f.size });
-        if (!tool.multiple) break;
       }
-      return next;
-    });
-    setOutputs([]); setError('');
-  }, [tool.multiple]);
+      if (next.length !== base.length) { setFiles(next); setOutputs([]); }
+    }
+    setError(problems.join(' '));
+  }, [tool.multiple, tool.accept, files]);
 
   const removeFile = (id) => setFiles((prev) => prev.filter((f) => f.id !== id));
   const moveFile = (id, dir) => setFiles((prev) => {

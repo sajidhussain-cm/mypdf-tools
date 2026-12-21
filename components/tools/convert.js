@@ -3,6 +3,12 @@ import { useRef, useState } from 'react';
 import ToolShell, { readBytes } from '../ToolShell';
 import { Chips, Field, ProcessButton } from './ui';
 import { baseName } from '../../lib/download';
+import { sanitizeHtmlForPdf } from '../../lib/sanitize-html';
+import { validateFile } from '../../lib/file-validation';
+
+// A pasted/loaded HTML document is text — 10 MB is far beyond any real
+// page and keeps a giant paste from freezing the tab.
+const MAX_HTML_BYTES = 10 * 1024 * 1024;
 
 // ── shared image helper ────────────────────────────────────────────────────
 // Normalizes any browser-readable image into embeddable jpg/png bytes.
@@ -449,6 +455,7 @@ export function PowerpointToPdf({ tool }) {
 
 export function HtmlToPdf({ tool }) {
   const [html, setHtml] = useState('');
+  const [fileError, setFileError] = useState('');
   const fileRef = useRef(null);
   return (
     <ToolShell tool={tool} hideDropzone>
@@ -461,22 +468,27 @@ export function HtmlToPdf({ tool }) {
           <div className="action-bar">
             <button type="button" className="btn btn-ghost" onClick={() => fileRef.current?.click()}>Load .html file</button>
             <input ref={fileRef} type="file" hidden accept=".html,.htm,text/html"
-              onChange={async (e) => { const f = e.target.files[0]; if (f) setHtml(await f.text()); e.target.value = ''; }} />
+              onChange={async (e) => {
+                const f = e.target.files[0];
+                e.target.value = '';
+                if (!f) return;
+                const problem = validateFile(f, '.html,.htm,text/html', MAX_HTML_BYTES);
+                if (problem) { setFileError(problem); return; }
+                setFileError('');
+                setHtml(await f.text());
+              }} />
             <ProcessButton working={working} disabled={!html.trim()}
               onClick={() => run(async () => {
-                // Reduce a full document to its body markup (drop the
-                // doctype/head/scripts and the html/body wrappers), then
-                // photograph it in a real off-screen DOM node. The previous
-                // approach drew an SVG <foreignObject> snapshot to a canvas,
-                // which browsers refuse to export ("tainted canvas"), so the
-                // conversion could never produce a file.
-                let content = html
-                  .replace(/<!doctype[^>]*>/gi, '')
-                  .replace(/<head>[\s\S]*?<\/head>/gi, '')
-                  .replace(/<script[\s\S]*?<\/script>/gi, '');
-                const bodyMatch = content.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-                if (bodyMatch) content = bodyMatch[1];
-                content = content.replace(/<\/?(html|body)[^>]*>/gi, '');
+                if (new Blob([html]).size > MAX_HTML_BYTES) {
+                  throw new Error('That HTML is larger than 10 MB, which is too much to render safely in the browser. Please use a smaller document.');
+                }
+                // Sanitize before rendering: scripts, event handlers
+                // (onerror and friends), javascript: URLs and embedding
+                // elements are stripped from the parsed markup, so nothing
+                // in the pasted/loaded HTML can run in this site's origin.
+                // The cleaned markup is then photographed in a real
+                // off-screen DOM node.
+                const content = sanitizeHtmlForPdf(html);
                 const host = document.createElement('div');
                 host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;box-sizing:border-box;background:#fff;font-family:Georgia,serif;color:#16302c;line-height:1.55;padding:36px;';
                 host.innerHTML = content;
@@ -495,6 +507,7 @@ export function HtmlToPdf({ tool }) {
               Convert to PDF
             </ProcessButton>
           </div>
+          {fileError && <div className="alert alert-error" role="alert">{fileError}</div>}
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.9rem' }}>
             Self-contained HTML renders best — pages that pull scripts or images from the web may
             come out plainer than in a browser.

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import ToolShell, { readBytes } from '../ToolShell';
 import { Chips, Field, ProcessButton, ProNote } from './ui';
 import { baseName } from '../../lib/download';
+import { validateFile } from '../../lib/file-validation';
 
 // ── Edit PDF: click-to-place text & rectangles on a rendered page ─────────
 export function EditPdf({ tool }) {
@@ -161,6 +162,7 @@ export function WatermarkPdf({ tool }) {
   const [opacity, setOpacity] = useState(16);
   const [diagonal, setDiagonal] = useState(true);
   const [imgFile, setImgFile] = useState(null);
+  const [imgError, setImgError] = useState('');
   return (
     <ToolShell tool={tool}>
       {({ files, run, working }) => (
@@ -182,7 +184,13 @@ export function WatermarkPdf({ tool }) {
             </>
           ) : (
             <Field label="Watermark image (PNG or JPG)">
-              <input type="file" accept="image/png,image/jpeg" onChange={(e) => setImgFile(e.target.files[0] || null)} />
+              <input type="file" accept="image/png,image/jpeg" onChange={(e) => {
+                const f = e.target.files[0] || null;
+                const problem = f ? validateFile(f, 'image/png,image/jpeg') : '';
+                setImgError(problem || '');
+                setImgFile(problem ? null : f);
+              }} />
+              {imgError && <span className="alert alert-error" role="alert">{imgError}</span>}
             </Field>
           )}
           <Field label={`Transparency — ${opacity}% visible`}>
