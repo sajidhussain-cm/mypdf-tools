@@ -20,11 +20,11 @@ const AI_CRAWLERS = [
 export default function robots() {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/admin', '/api'] },
+      { userAgent: '*', allow: '/', disallow: ['/api'] },
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
         allow: '/',
-        disallow: ['/admin', '/api'],
+        disallow: ['/api'],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

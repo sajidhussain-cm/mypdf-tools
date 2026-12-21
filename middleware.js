@@ -10,10 +10,10 @@ export async function middleware(request) {
   const token = request.cookies.get(ADMIN_COOKIE)?.value;
   const authed = await isValidSessionToken(token);
 
-  if (pathname === "/admin/login") {
+  if (pathname === "/mp-desk-4q8z2m7/login") {
     if (authed) {
       const url = request.nextUrl.clone();
-      url.pathname = "/admin";
+      url.pathname = "/mp-desk-4q8z2m7";
       url.search = "";
       return NextResponse.redirect(url);
     }
@@ -22,7 +22,7 @@ export async function middleware(request) {
 
   if (!authed) {
     const url = request.nextUrl.clone();
-    url.pathname = "/admin/login";
+    url.pathname = "/mp-desk-4q8z2m7/login";
     url.search = "";
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
@@ -32,5 +32,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/mp-desk-4q8z2m7/:path*"],
 };

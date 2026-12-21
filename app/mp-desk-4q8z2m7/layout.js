@@ -6,10 +6,10 @@ import "./admin.css";
 import { SOURCE_LABELS } from "../../components/admin/useSettings";
 
 const NAV = [
-  { href: "/admin", label: "Overview", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
-  { href: "/admin/site", label: "Site & content", icon: "M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14 6l3 3" },
-  { href: "/admin/pricing", label: "Pricing", icon: "M12 3v18M16.5 6.5c-.8-1-2.4-1.5-4.5-1.5-2.8 0-4.5 1.3-4.5 3.2 0 4.4 9.4 2.3 9.4 6.6 0 1.9-2 3.2-4.9 3.2-2.2 0-4-.7-4.9-1.9" },
-  { href: "/admin/tools", label: "Tools", icon: "M14.5 6.5a4 4 0 0 1 5.6 4.6L12 19.2a2 2 0 0 1-2.8 0l-2-2a2 2 0 0 1 0-2.8l8.1-8.1a4 4 0 0 1-.8.1Z" },
+  { href: "/mp-desk-4q8z2m7", label: "Overview", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
+  { href: "/mp-desk-4q8z2m7/site", label: "Site & content", icon: "M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14 6l3 3" },
+  { href: "/mp-desk-4q8z2m7/pricing", label: "Pricing", icon: "M12 3v18M16.5 6.5c-.8-1-2.4-1.5-4.5-1.5-2.8 0-4.5 1.3-4.5 3.2 0 4.4 9.4 2.3 9.4 6.6 0 1.9-2 3.2-4.9 3.2-2.2 0-4-.7-4.9-1.9" },
+  { href: "/mp-desk-4q8z2m7/tools", label: "Tools", icon: "M14.5 6.5a4 4 0 0 1 5.6 4.6L12 19.2a2 2 0 0 1-2.8 0l-2-2a2 2 0 0 1 0-2.8l8.1-8.1a4 4 0 0 1-.8.1Z" },
 ];
 
 function NavIcon({ path }) {
@@ -24,7 +24,7 @@ function NavIcon({ path }) {
 export default function AdminLayout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
-  const isLogin = pathname === "/admin/login";
+  const isLogin = pathname === "/mp-desk-4q8z2m7/login";
   const [brand, setBrand] = useState({ name: "MyPDF Tools", source: null });
 
   // The panel has its own chrome: hide the public header/footer.
@@ -53,7 +53,7 @@ export default function AdminLayout({ children }) {
 
   async function signOut() {
     await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
-    router.replace("/admin/login");
+    router.replace("/mp-desk-4q8z2m7/login");
     router.refresh();
   }
 

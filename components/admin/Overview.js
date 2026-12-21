@@ -72,15 +72,15 @@ export default function Overview() {
       </div>
 
       <div className="padm-quick">
-        <Link href="/admin/site">
+        <Link href="/mp-desk-4q8z2m7/site">
           <h3>Site and content</h3>
           <p>Site name, tagline, the homepage hero and the Premium section wording.</p>
         </Link>
-        <Link href="/admin/pricing">
+        <Link href="/mp-desk-4q8z2m7/pricing">
           <h3>Pricing</h3>
           <p>The three Premium tiers: names, monthly prices in PKR and feature lists.</p>
         </Link>
-        <Link href="/admin/tools">
+        <Link href="/mp-desk-4q8z2m7/tools">
           <h3>Tools</h3>
           <p>Switch any of the {TOOLS.length} tools on or off, and choose which are Premium-gated.</p>
         </Link>

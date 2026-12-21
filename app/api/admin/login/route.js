@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE,
   isAdminPasswordConfigured,
+  emailMatches,
   passwordMatches,
   sessionToken,
 } from "../../../../lib/admin-auth";
@@ -27,10 +28,12 @@ export async function POST(request) {
     );
   }
   const body = await request.json().catch(() => ({}));
-  if (!(await passwordMatches(body?.password))) {
+  const emailOk = await emailMatches(body?.email);
+  const passwordOk = await passwordMatches(body?.password);
+  if (!emailOk || !passwordOk) {
     recordLoginFailure(clientKey);
     return NextResponse.json(
-      { error: "That password did not match. Try again." },
+      { error: "Email or password did not match. Try again." },
       { status: 401 }
     );
   }
