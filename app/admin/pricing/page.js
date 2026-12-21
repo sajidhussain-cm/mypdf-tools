@@ -1,7 +1,7 @@
 import PricingEditor from "../../../components/admin/PricingEditor";
 
 export const metadata = {
-  title: "Admin — Pricing",
+  title: "Admin: Pricing",
   robots: { index: false, follow: false },
 };
 

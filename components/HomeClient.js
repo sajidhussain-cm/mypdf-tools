@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import ToolIcon from './ToolIcon';
 import { CATEGORIES, categoryLabel } from '../lib/tools';
@@ -25,24 +25,42 @@ export default function HomeClient({ tools, settings }) {
 
   const quickSearch = (word) => {
     setQuery(word);
-    document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('tools')?.scrollIntoView();
   };
+
+  // Header and footer category links arrive as /#convert, /#edit and so
+  // on. Read the hash on arrival and whenever it changes, select that
+  // category and bring the toolbox into view. /#tools means all tools.
+  useEffect(() => {
+    const applyHash = () => {
+      const id = window.location.hash.replace('#', '');
+      if (id === 'tools') {
+        setCat('all');
+      } else if (CATEGORIES.some((c) => c.id === id)) {
+        setCat(id);
+        document.getElementById('tools')?.scrollIntoView();
+      }
+    };
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
+  }, []);
 
   return (
     <div className="wrap">
       <section className="hero">
-        <span className="hero-eyebrow"><i />{tools.length} tools · {freeCount} free · 100% in your browser</span>
+        <span className="hero-eyebrow"><i />{tools.length} tools · {freeCount} free · Free tools run in your browser</span>
         <h1>{settings.heroHeadline} <em>{settings.heroAccent}</em></h1>
         <p>{settings.heroSubtext}</p>
         <div className="hero-search">
           <input
-            type="search" placeholder="Search tools — try “merge” or “sign”"
+            type="search" placeholder="Search tools, for example merge or sign"
             value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search tools"
           />
           <a className="btn btn-primary" href="#tools">Find a tool</a>
         </div>
         <div className="hero-quick">
-          <span>Popular:</span>
+          <span>Try:</span>
           {['Merge', 'Compress', 'Sign', 'OCR'].map((w) => (
             <button key={w} type="button" onClick={() => quickSearch(w.toLowerCase())}>{w}</button>
           ))}
@@ -60,7 +78,7 @@ export default function HomeClient({ tools, settings }) {
           </span>
           <span className="frame-badge b2">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2Z" /></svg>
-            Done in seconds
+            No account needed
           </span>
           <div className="app-frame" role="img" aria-label="Preview of the Merge PDF tool: three PDF files combined into one merged file, ready to download.">
             <div className="app-frame-bar" aria-hidden="true">
@@ -98,7 +116,7 @@ export default function HomeClient({ tools, settings }) {
             </div>
             <div className="app-frame-foot" aria-hidden="true">
               <div className="progress"><i style={{ width: '100%' }} /></div>
-              <span className="ready">Ready — processed on this device</span>
+              <span className="ready">Ready, processed on this device</span>
               <span className="btn btn-primary">Download</span>
             </div>
           </div>
@@ -108,7 +126,7 @@ export default function HomeClient({ tools, settings }) {
       <section id="tools">
         <div className="tools-head">
           <h2>The toolbox, <em>all {tools.length} of them</em></h2>
-          <p>One honest tool per job. Pick a category, or search — every one runs the same simple way.</p>
+          <p>One tool per job. Pick a category, or search by name. Free tools all run in your browser.</p>
         </div>
         <div className="tabs" role="tablist">
           {CATEGORIES.map((c) => (
@@ -120,7 +138,7 @@ export default function HomeClient({ tools, settings }) {
         </div>
 
         {shown.length === 0 ? (
-          <p className="empty-note">No tool matches “{query}” yet — try a shorter word.</p>
+          <p className="empty-note">No tool matches “{query}”. Try a shorter word.</p>
         ) : (
           <div className="tool-grid">
             {shown.map((t) => (
@@ -139,28 +157,28 @@ export default function HomeClient({ tools, settings }) {
       </section>
 
       <section id="how">
-        <h2 className="section-title">How it works — <em>the same three steps, every time</em></h2>
+        <h2 className="section-title">How it works: <em>the same three steps, every time</em></h2>
         <p className="section-sub">Learn one tool and you have learned them all.</p>
         <div className="steps">
           <div className="step">
             <span className="step-num">1</span>
             <div>
               <h3>Drop your file</h3>
-              <p>Drag a PDF onto the tool page, or click to browse. It opens on your device — it is never uploaded anywhere.</p>
+              <p>Drag a PDF onto the tool page, or click to browse. It opens on your device and is never uploaded anywhere.</p>
             </div>
           </div>
           <div className="step">
             <span className="step-num">2</span>
             <div>
               <h3>Pick your options</h3>
-              <p>Pages, quality, position, password — only the choices that matter for that job, in plain words.</p>
+              <p>Pages, quality, position and password: only the choices that matter for that job, in plain words.</p>
             </div>
           </div>
           <div className="step">
             <span className="step-num">3</span>
             <div>
               <h3>Download the result</h3>
-              <p>Your finished file is ready in seconds. Close the tab and nothing of your document stays behind.</p>
+              <p>Download the finished file from the same page. Close the tab and nothing of your document stays behind.</p>
             </div>
           </div>
         </div>
@@ -172,23 +190,23 @@ export default function HomeClient({ tools, settings }) {
           <p>{settings.premiumText}</p>
           {pro && (
             <Link href="/premium" className="btn btn-white btn-big">
-              See {pro.name} — {pricing.currencySymbol} {Number(pro.monthly).toLocaleString()}/month
+              See {pro.name}: {pricing.currencySymbol} {Number(pro.monthly).toLocaleString()}/month
             </Link>
           )}
         </div>
         <ul>
-          <li><b>OCR PDF</b> — make scanned pages searchable</li>
-          <li><b>Compare PDF</b> — spot every change between versions</li>
-          <li><b>AI Summarizer &amp; Translate</b> — understand long documents fast</li>
-          <li><b>PDF/A archiving</b> — files that stay readable for decades</li>
+          <li><b>OCR PDF</b>: make scanned pages searchable</li>
+          <li><b>Compare PDF</b>: spot every change between versions</li>
+          <li><b>AI Summarizer and Translate</b>: summarise and translate long documents</li>
+          <li><b>PDF/A archiving</b>: archive-grade files for long-term storage</li>
         </ul>
       </section>
 
       <section id="features">
-        <h2 className="section-title">Built to be trusted with <em>real documents</em></h2>
+        <h2 className="section-title">Built for <em>real documents</em></h2>
         <p className="section-sub">
-          Contracts, invoices, theses, visa forms — the files people bring here matter.
-          The site is designed around that.
+          Contracts, invoices, theses and visa forms are the files people bring here.
+          The site is designed around keeping them on your device.
         </p>
         <div className="features">
           <div className="feature">
@@ -199,12 +217,12 @@ export default function HomeClient({ tools, settings }) {
           <div className="feature">
             <span className="tool-ic"><ToolIcon path="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.5 12.2l2.4 2.4 4.6-5" size={24} /></span>
             <h3>Honest tools</h3>
-            <p>Every button does real work. Where a conversion is a best-effort approximation, the tool page says so before you start.</p>
+            <p>Where a conversion is a best-effort approximation, the tool page says so before you start, not after you download.</p>
           </div>
           <div className="feature">
             <span className="tool-ic"><ToolIcon path="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2Z" size={24} /></span>
-            <h3>Fast, even on big files</h3>
-            <p>No waiting rooms. Pages are processed locally, so a 200-page report is usually done before a server upload would even finish.</p>
+            <h3>No upload wait</h3>
+            <p>Free tools process pages locally, so there is no upload queue to wait in. Speed depends on your device and the file.</p>
           </div>
           <div className="feature">
             <span className="tool-ic"><ToolIcon path="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 3v5h-5M4 21v-5h5" size={24} /></span>

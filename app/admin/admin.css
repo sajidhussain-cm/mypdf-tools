@@ -1,8 +1,8 @@
 /* ── MyPDF Tools admin panel ──────────────────────────────────────────────
    Colour scheme matched to the public site: full-white surfaces, pink
-   brand accents (#d81b60), deep violet as the secondary accent, ink
-   text. The panel keeps its own layout — a sidebar "control room" with
-   serif display headings — deliberately unlike the public site's
+   brand accents (#d81b60), deep pink as the secondary accent, ink
+   text. The panel keeps its own layout: a sidebar "control room" with
+   serif display headings, deliberately unlike the public site's
    light top-bar layout and unlike the owner's other admin panels. */
 
 :root {
@@ -19,15 +19,15 @@
   --padm-brand: #d81b60;
   --padm-brand-2: #c2185b;
   --padm-brand-tint: #fce4ec;
-  --padm-amber: #5e35b1;
-  --padm-amber-deep: #4527a0;
+  --padm-accent: #ad1457;
+  --padm-accent-deep: #880e4f;
   --padm-danger: #b3372c;
-  --padm-ok: #4527a0;
+  --padm-ok: #16302c;
   --padm-radius: 14px;
   --padm-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
-/* The panel has its own chrome — hide the public header/footer. */
+/* The panel has its own chrome: hide the public header/footer. */
 body.adm-mode .site-header,
 body.adm-mode .site-footer { display: none; }
 body.adm-mode { background: var(--padm-bg); }
@@ -37,7 +37,7 @@ body.adm-mode main { display: block; }
 .padm-shell { display: flex; min-height: 100vh; align-items: stretch; }
 .padm-side {
   width: 252px; flex: none; position: sticky; top: 0; height: 100vh;
-  background: linear-gradient(180deg, var(--padm-ink) 0%, var(--padm-ink-2) 100%);
+  background: var(--padm-ink);
   border-right: 1px solid var(--padm-line);
   color: var(--padm-side-text); display: flex; flex-direction: column;
   padding: 22px 16px 16px; gap: 6px; overflow-y: auto;
@@ -49,7 +49,7 @@ body.adm-mode main { display: block; }
   font-family: var(--padm-display); font-weight: 700; font-size: 1.1rem;
 }
 .padm-brand-name { font-family: var(--padm-display); font-weight: 700; font-size: 1.12rem; color: var(--padm-teal); line-height: 1.15; }
-.padm-brand-sub { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--padm-amber); margin-top: 3px; }
+.padm-brand-sub { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--padm-accent); margin-top: 3px; }
 .padm-nav-label { font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--padm-side-mute); padding: 10px 10px 5px; }
 .padm-nav { display: grid; gap: 2px; }
 .padm-nav a, .padm-nav button {
@@ -64,7 +64,7 @@ body.adm-mode main { display: block; }
   content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px;
   width: 3px; border-radius: 3px; background: var(--padm-brand);
 }
-.padm-nav-ic { width: 22px; text-align: center; flex: none; opacity: .85; }
+.padm-nav-ic { width: 22px; flex: none; opacity: .85; display: inline-flex; align-items: center; justify-content: center; }
 .padm-side-foot { margin-top: auto; border-top: 1px solid var(--padm-line-dark); padding-top: 12px; display: grid; gap: 2px; }
 .padm-store { font-size: .76rem; color: var(--padm-side-mute); padding: 4px 10px 8px; line-height: 1.45; }
 .padm-store b { color: var(--padm-side-text); font-weight: 650; }
@@ -86,8 +86,8 @@ body.adm-mode main { display: block; }
 .padm-stat .padm-stat-label { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #47635c; margin-top: 8px; }
 .padm-stat .padm-stat-note { font-size: .86rem; color: #47635c; margin-top: 4px; line-height: 1.45; }
 .padm-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.padm-quick a { background: var(--padm-card); border: 1px solid var(--padm-line); border-radius: var(--padm-radius); padding: 18px 20px; display: block; transition: border-color .15s, transform .15s; }
-.padm-quick a:hover { border-color: var(--padm-teal-2); transform: translateY(-1px); }
+.padm-quick a { background: var(--padm-card); border: 1px solid var(--padm-line); border-radius: var(--padm-radius); padding: 18px 20px; display: block; transition: border-color .15s; }
+.padm-quick a:hover { border-color: var(--padm-teal-2); }
 .padm-quick h3 { margin: 0 0 5px; font-size: 1rem; color: var(--padm-teal); }
 .padm-quick p { margin: 0; color: #47635c; font-size: .89rem; line-height: 1.5; }
 .padm-warn {
@@ -121,15 +121,14 @@ body.adm-mode main { display: block; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border-radius: 999px; border: 1px solid transparent; padding: 10px 20px;
   font-size: .93rem; font-weight: 600; cursor: pointer; font-family: inherit;
-  transition: background .15s, border-color .15s, transform .08s;
+  transition: background .15s, border-color .15s;
 }
-.padm-btn:active { transform: translateY(1px); }
 .padm-btn[disabled] { opacity: .5; cursor: not-allowed; }
 .padm-btn-primary { background: var(--padm-brand); color: #fff; }
 .padm-btn-primary:hover:not([disabled]) { background: var(--padm-brand-2); }
 .padm-btn-quiet { background: transparent; border-color: var(--padm-line); color: #47635c; }
 .padm-btn-quiet:hover:not([disabled]) { border-color: var(--padm-teal-2); color: var(--padm-teal); }
-.padm-btn-amber { background: var(--padm-amber); color: #fff; }
+.padm-btn-accent { background: var(--padm-accent); color: #fff; }
 .padm-savebar {
   position: fixed; left: 252px; right: 0; bottom: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -137,7 +136,7 @@ body.adm-mode main { display: block; }
   border-top: 1px solid var(--padm-line);
 }
 .padm-savebar-status { font-size: .9rem; color: #47635c; }
-.padm-status-dirty { color: var(--padm-amber-deep); font-weight: 650; }
+.padm-status-dirty { color: var(--padm-accent-deep); font-weight: 650; }
 .padm-status-ok { color: var(--padm-ok); font-weight: 600; }
 .padm-status-error { color: var(--padm-danger); font-weight: 600; }
 .padm-savebar-actions { display: flex; gap: 10px; }
@@ -154,7 +153,7 @@ body.adm-mode main { display: block; }
 }
 .padm-switch.on { background: var(--padm-teal-2); border-color: var(--padm-teal-2); }
 .padm-switch.on .padm-switch-knob { left: 20px; }
-.padm-switch.amber.on { background: var(--padm-amber); border-color: var(--padm-amber-deep); }
+.padm-switch.accent.on { background: var(--padm-accent); border-color: var(--padm-accent-deep); }
 .padm-switch[disabled] { opacity: .45; cursor: not-allowed; }
 
 /* ── Tools table ───────────────────────────────────────── */
@@ -176,14 +175,14 @@ body.adm-mode main { display: block; }
 .padm-tool-name { font-weight: 650; color: #16302c; display: flex; align-items: center; gap: 8px; }
 .padm-tool-slug { font-size: .78rem; color: #837768; font-family: ui-monospace, Menlo, monospace; }
 .padm-cat { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--padm-teal-2); }
-.padm-lock-note { font-size: .76rem; color: var(--padm-amber-deep); display: block; margin-top: 3px; }
+.padm-lock-note { font-size: .76rem; color: var(--padm-accent-deep); display: block; margin-top: 3px; }
 .padm-row-state { font-size: .82rem; color: #47635c; white-space: nowrap; }
 
 /* ── Pricing editor ────────────────────────────────────── */
 .padm-tier-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .padm-tier-head h2 { margin: 0; }
 .padm-tier-price { font-family: var(--padm-display); font-size: 1.3rem; font-weight: 700; color: var(--padm-teal); margin-left: auto; }
-.padm-badge-featured { font-size: .66rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; background: var(--padm-amber); color: #fff; border-radius: 999px; padding: 3px 9px; }
+.padm-badge-featured { font-size: .66rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; background: var(--padm-accent); color: #fff; border-radius: 999px; padding: 3px 9px; }
 
 /* ── Login ─────────────────────────────────────────────── */
 .padm-login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--padm-bg); }

@@ -40,8 +40,8 @@ export function PdfToJpg({ tool }) {
         <div className="panel">
           <Field label="Image quality">
             <Chips value={dpi} onChange={setDpi} options={[
-              { value: '150', label: '150 DPI — web' },
-              { value: '300', label: '300 DPI — print' },
+              { value: '150', label: '150 DPI: web' },
+              { value: '300', label: '300 DPI: print' },
             ]} />
           </Field>
           <ProcessButton working={working} disabled={!files.length}
@@ -127,8 +127,8 @@ export function HeicToPdf({ tool }) {
         <div className="panel">
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
             iPhone and iPad photos are saved as HEIC, which many computers and websites cannot
-            open. Add one or more HEIC photos and they are converted right here in your browser —
-            nothing is uploaded — into a single PDF, one photo per page.
+            open. Add one or more HEIC photos and they are converted right here in your browser, with
+            nothing uploaded, into a single PDF, one photo per page.
           </p>
           <Field label="Page size">
             <Chips value={fit} onChange={setFit} options={[
@@ -165,7 +165,7 @@ export function PdfToWord({ tool }) {
         <div className="panel">
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
             Text is extracted in reading order into an editable Word document, one section per page.
-            Complex layouts, columns and images are not recreated — for text documents the result
+            Complex layouts, columns and images are not recreated. For text documents the result
             is clean and ready to edit.
           </p>
           <ProcessButton working={working} disabled={!files.length}
@@ -262,7 +262,7 @@ export function PdfToExcel({ tool }) {
         <div className="panel">
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
             Each text line becomes a row; columns are detected from spacing on the page.
-            Works best on born-digital PDFs with real text — scanned pages need OCR first.
+            Works best on born-digital PDFs with real text. Scanned pages need OCR first.
           </p>
           <ProcessButton working={working} disabled={!files.length}
             onClick={() => run(async (prog) => {
@@ -357,7 +357,7 @@ export function PdfToPowerpoint({ tool }) {
       {({ files, run, working }) => (
         <div className="panel">
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
-            Every page becomes a full-slide image in a PowerPoint deck — perfect for presenting
+            Every page becomes a full-slide image in a PowerPoint deck, perfect for presenting
             a report. Slide content is image-based, not editable text.
           </p>
           <ProcessButton working={working} disabled={!files.length}
@@ -409,7 +409,7 @@ export function PowerpointToPdf({ tool }) {
               const slideNames = Object.keys(zip.files)
                 .filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))
                 .sort((a, b) => a.match(/\d+/)[0] - b.match(/\d+/)[0]);
-              if (!slideNames.length) throw new Error('No slides found — only .pptx files are supported.');
+              if (!slideNames.length) throw new Error('No slides found. Only .pptx files are supported.');
               const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
               const doc = await PDFDocument.create();
               const font = await doc.embedFont(StandardFonts.Helvetica);
@@ -509,7 +509,7 @@ export function HtmlToPdf({ tool }) {
           </div>
           {fileError && <div className="alert alert-error" role="alert">{fileError}</div>}
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.9rem' }}>
-            Self-contained HTML renders best — pages that pull scripts or images from the web may
+            Self-contained HTML renders best. Pages that pull scripts or images from the web may
             come out plainer than in a browser.
           </p>
         </div>
@@ -530,7 +530,7 @@ export function ScanToPdf({ tool }) {
       streamRef.current = stream;
       setCamOn(true);
       setTimeout(() => { if (videoRef.current) videoRef.current.srcObject = stream; }, 50);
-    } catch { setCamError('Camera access was not granted — you can still add photos with the dropzone above.'); }
+    } catch { setCamError('Camera access was not granted. You can still add photos with the dropzone above.'); }
   };
   const stopCam = () => { streamRef.current?.getTracks().forEach((t) => t.stop()); setCamOn(false); };
 

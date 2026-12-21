@@ -63,7 +63,7 @@ export default function PricingEditor() {
                 : `${pricing.currencySymbol} ${Number(tier.monthly).toLocaleString()} / mo`}
             </span>
           </div>
-          <p className="padm-card-sub">Tier {i + 1} of {pricing.tiers.length} — id <span className="padm-tool-slug">{tier.id}</span></p>
+          <p className="padm-card-sub">Tier {i + 1} of {pricing.tiers.length}. ID <span className="padm-tool-slug">{tier.id}</span></p>
           <div className="padm-fields two">
             <div className="padm-field">
               <label>Plan name</label>
@@ -90,7 +90,7 @@ export default function PricingEditor() {
           </div>
           <div className="padm-fields" style={{ marginTop: 16 }}>
             <div className="padm-field">
-              <label>Features — one per line</label>
+              <label>Features, one per line</label>
               <textarea
                 value={tier.features.join("\n")}
                 onChange={(e) =>

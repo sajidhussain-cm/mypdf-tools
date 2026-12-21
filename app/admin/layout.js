@@ -6,11 +6,20 @@ import "./admin.css";
 import { SOURCE_LABELS } from "../../components/admin/useSettings";
 
 const NAV = [
-  { href: "/admin", label: "Overview", icon: "▦" },
-  { href: "/admin/site", label: "Site & content", icon: "✎" },
-  { href: "/admin/pricing", label: "Pricing", icon: "◈" },
-  { href: "/admin/tools", label: "Tools", icon: "⚒" },
+  { href: "/admin", label: "Overview", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
+  { href: "/admin/site", label: "Site & content", icon: "M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14 6l3 3" },
+  { href: "/admin/pricing", label: "Pricing", icon: "M12 3v18M16.5 6.5c-.8-1-2.4-1.5-4.5-1.5-2.8 0-4.5 1.3-4.5 3.2 0 4.4 9.4 2.3 9.4 6.6 0 1.9-2 3.2-4.9 3.2-2.2 0-4-.7-4.9-1.9" },
+  { href: "/admin/tools", label: "Tools", icon: "M14.5 6.5a4 4 0 0 1 5.6 4.6L12 19.2a2 2 0 0 1-2.8 0l-2-2a2 2 0 0 1 0-2.8l8.1-8.1a4 4 0 0 1-.8.1Z" },
 ];
+
+function NavIcon({ path }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={path} />
+    </svg>
+  );
+}
 
 export default function AdminLayout({ children }) {
   const pathname = usePathname();
@@ -18,7 +27,7 @@ export default function AdminLayout({ children }) {
   const isLogin = pathname === "/admin/login";
   const [brand, setBrand] = useState({ name: "MyPDF Tools", source: null });
 
-  // The panel has its own chrome — hide the public header/footer.
+  // The panel has its own chrome: hide the public header/footer.
   useEffect(() => {
     document.body.classList.add("adm-mode");
     return () => document.body.classList.remove("adm-mode");
@@ -71,7 +80,7 @@ export default function AdminLayout({ children }) {
               href={item.href}
               className={pathname === item.href ? "active" : ""}
             >
-              <span className="padm-nav-ic" aria-hidden="true">{item.icon}</span>
+              <span className="padm-nav-ic"><NavIcon path={item.icon} /></span>
               {item.label}
             </Link>
           ))}
@@ -85,11 +94,11 @@ export default function AdminLayout({ children }) {
           )}
           <nav className="padm-nav">
             <Link href="/" target="_blank">
-              <span className="padm-nav-ic" aria-hidden="true">↗</span>
+              <span className="padm-nav-ic"><NavIcon path="M7 17 17 7M9 7h8v8" /></span>
               View site
             </Link>
             <button type="button" onClick={signOut}>
-              <span className="padm-nav-ic" aria-hidden="true">⏻</span>
+              <span className="padm-nav-ic"><NavIcon path="M12 3v8M6.3 6.5a8 8 0 1 0 11.4 0" /></span>
               Sign out
             </button>
           </nav>

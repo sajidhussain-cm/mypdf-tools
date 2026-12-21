@@ -43,7 +43,7 @@ export default function LoginForm() {
         </span>
       </div>
       <h1>Welcome back</h1>
-      <p>Sign in with the admin password to manage the site — content, pricing and tools.</p>
+      <p>Sign in with the admin password to manage the site: content, pricing and tools.</p>
       {error && (
         <div className="padm-login-error" role="alert">
           {error}
@@ -61,11 +61,11 @@ export default function LoginForm() {
           required
         />
       </div>
-      <button type="submit" className="padm-btn padm-btn-amber" disabled={busy}>
+      <button type="submit" className="padm-btn padm-btn-accent" disabled={busy}>
         {busy ? "Signing in…" : "Sign in"}
       </button>
       <Link href="/" className="padm-login-back">
-        ← Back to the site
+        Back to the site
       </Link>
     </form>
   );

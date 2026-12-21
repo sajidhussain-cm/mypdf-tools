@@ -12,7 +12,7 @@ export function GET() {
     '',
     `> ${SITE_DESCRIPTION}`,
     '',
-    `${SITE_NAME} is a free online PDF toolbox with ${TOOLS.length} tools. Every tool runs entirely in the visitor's browser — files are processed on the user's own device and are never uploaded to a server. No account is needed for the free tools. A Premium plan unlocks the heavier tools (OCR, Compare PDF, AI Summarizer, Translate PDF, PDF/A archiving and form building).`,
+    `${SITE_NAME} is a PDF toolbox with ${TOOLS.length} tools. The free tools run entirely in the visitor's browser, so files are processed on the user's own device and are never uploaded to a server. No account is needed for the free tools. A Premium plan covers OCR, Compare PDF, AI Summarizer, Translate PDF, PDF/A archiving and form building.`,
     '',
   ];
 

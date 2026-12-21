@@ -87,8 +87,8 @@ export function EditPdf({ tool }) {
               <>
                 <Field label="What to add">
                   <Chips value={mode} onChange={(v) => { setMode(v); dragStart.current = null; }} options={[
-                    { value: 'text', label: 'Text — click to place' },
-                    { value: 'rect', label: 'Rectangle — click two corners' },
+                    { value: 'text', label: 'Text: click to place' },
+                    { value: 'rect', label: 'Rectangle: click two corners' },
                   ]} />
                 </Field>
                 {mode === 'text' && (
@@ -113,7 +113,7 @@ export function EditPdf({ tool }) {
                   <div className="file-list">
                     {items.map((it, i) => (
                       <div key={i} className="file-row">
-                        <span className="fname">{it.kind === 'text' ? `Text: “${it.text}”` : 'Rectangle'} — page {it.page + 1}</span>
+                        <span className="fname">{it.kind === 'text' ? `Text: “${it.text}”` : 'Rectangle'}, page {it.page + 1}</span>
                         <button aria-label="Remove item" onClick={() => setItems((p) => p.filter((_, k) => k !== i))}>×</button>
                       </div>
                     ))}
@@ -193,7 +193,7 @@ export function WatermarkPdf({ tool }) {
               {imgError && <span className="alert alert-error" role="alert">{imgError}</span>}
             </Field>
           )}
-          <Field label={`Transparency — ${opacity}% visible`}>
+          <Field label={`Transparency: ${opacity}% visible`}>
             <input type="range" min="5" max="80" value={opacity} onChange={(e) => setOpacity(+e.target.value)} style={{ width: '100%' }} />
           </Field>
           <ProcessButton working={working} disabled={!files.length || (kind === 'text' ? !text.trim() : !imgFile)}
@@ -544,7 +544,7 @@ export function RedactPdf({ tool }) {
                 )}
                 <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.9rem' }}>
                   Pages are re-rendered as images with the black boxes baked in, so covered text is
-                  genuinely removed — it cannot be copied back out. The output is image-based.
+                  genuinely removed, so it cannot be copied back out. The output is image-based.
                 </p>
                 <ProcessButton working={working} disabled={!rects.length}
                   onClick={() => run(async (prog) => {

@@ -14,7 +14,7 @@ export function MergePdf({ tool }) {
       {({ files, run, working }) => (
         <div className="panel">
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
-            Files merge top-to-bottom in the order listed — use the arrows on each row to rearrange.
+            Files merge top-to-bottom in the order listed. Use the arrows on each row to rearrange.
           </p>
           <ProcessButton working={working} disabled={files.length < 2}
             onClick={() => run(async (prog) => {
@@ -46,7 +46,7 @@ export function SplitPdf({ tool }) {
             ]} />
           </Field>
           {mode === 'ranges' && (
-            <Field label="Ranges — e.g. 1-3, 5, 8-10">
+            <Field label="Ranges, for example 1-3, 5, 8-10">
               <input type="text" value={ranges} onChange={(e) => setRanges(e.target.value)} placeholder="1-3, 5, 8-10" />
             </Field>
           )}
@@ -126,7 +126,7 @@ export function SmartSplit({ tool }) {
             const b = i + 1 < starts.length ? starts[i + 1] - 1 : total;
             if (a <= b) ranges.push(a === b ? `${a}` : `${a}-${b}`);
           }
-          if (!ranges.length) throw new Error('Nothing to split — this file has a single page.');
+          if (!ranges.length) throw new Error('Nothing to split. This file has a single page.');
           const parts = await splitPdf(bytes, ranges.join(','));
           if (!parts.length) throw new Error('No sections matched.');
           const base = baseName(srcName);
@@ -140,12 +140,12 @@ export function SmartSplit({ tool }) {
 
         return (
           <div className="panel">
-            {!file && <p style={{ margin: 0, color: 'var(--ink-soft)' }}>Add a PDF — its chapters and headings are read on your device, nothing is uploaded.</p>}
+            {!file && <p style={{ margin: 0, color: 'var(--ink-soft)' }}>Add a PDF. Its chapters and headings are read on your device, nothing is uploaded.</p>}
             {file && sections === null && <p style={{ margin: 0, color: 'var(--ink-soft)' }}>Reading headings…</p>}
             {file && sections && sections.length === 0 && (
               <>
                 <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
-                  No chapter or heading breaks were found in this file — it may be scanned images
+                  No chapter or heading breaks were found in this file. It may be scanned images
                   or use plain formatting. You can still split it into even chunks:
                 </p>
                 <Field label="Split every N pages">
@@ -226,8 +226,8 @@ export function OrganizePdf({ tool }) {
                       <img src={p.thumb} alt={`Page ${p.idx + 1}`} />
                       <div>Page {p.idx + 1}</div>
                       <div style={{ display: 'flex', gap: 4, justifyContent: 'center', marginTop: 4 }}>
-                        <button className="mini" onClick={() => move(i, -1)}>←</button>
-                        <button className="mini" onClick={() => move(i, 1)}>→</button>
+                        <button className="mini" aria-label="Move page earlier" onClick={() => move(i, -1)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+                        <button className="mini" aria-label="Move page later" onClick={() => move(i, 1)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
                         <button className="mini" onClick={() => setPages((prev) => prev.filter((_, k) => k !== i))}>Delete</button>
                       </div>
                     </div>
@@ -336,9 +336,9 @@ export function CropPdf({ tool }) {
 }
 
 const COMPRESS_LEVELS = {
-  screen: { scale: 1.15, quality: 0.58, label: 'Smallest — screen & email' },
-  ebook: { scale: 1.7, quality: 0.76, label: 'Balanced — reading' },
-  print: { scale: 2.4, quality: 0.88, label: 'High quality — print' },
+  screen: { scale: 1.15, quality: 0.58, label: 'Smallest: screen & email' },
+  ebook: { scale: 1.7, quality: 0.76, label: 'Balanced: reading' },
+  print: { scale: 2.4, quality: 0.88, label: 'High quality: print' },
 };
 
 export function CompressPdf({ tool }) {
@@ -352,7 +352,7 @@ export function CompressPdf({ tool }) {
               options={Object.entries(COMPRESS_LEVELS).map(([v, l]) => ({ value: v, label: l.label }))} />
           </Field>
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.92rem' }}>
-            Pages are re-rendered as optimized images at the chosen quality — the honest way to
+            Pages are re-rendered as optimized images at the chosen quality. That is the honest way to
             shrink scan-heavy PDFs. Text in the result is image-based, so pick “Balanced” or
             “High quality” for documents you still need to read closely. If a file comes back
             larger (rare, for tiny text-only PDFs), you get a structure-cleaned copy instead.
@@ -389,7 +389,7 @@ export function RepairPdf({ tool }) {
       {({ files, run, working }) => (
         <div className="panel">
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
-            The document is rebuilt page by page into a brand-new file — broken cross-references,
+            The document is rebuilt page by page into a brand-new file, so broken cross-references,
             corrupt object tables and leftover junk are left behind. Pages that are readable are
             kept; pages whose content streams are destroyed cannot be invented back.
           </p>

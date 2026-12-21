@@ -5,7 +5,7 @@ export function generateMetadata() {
   return {
     title: 'Terms of Use',
     description:
-      'The terms that apply when you use MyPDF Tools — free online PDF tools that run in your browser.',
+      'The terms that apply when you use MyPDF Tools, whose free PDF tools run in your browser.',
     alternates: { canonical: `${SITE_URL}/terms` },
   };
 }
@@ -15,15 +15,15 @@ export default function TermsPage() {
     <div className="wrap">
       <section className="tool-head">
         <h1>Terms of Use</h1>
-        <p>Last updated: December 6, 2026. By using MyPDF Tools you agree to these terms.</p>
+        <p>Last updated: December 21, 2026. By using MyPDF Tools you agree to these terms.</p>
       </section>
 
       <div className="legal-doc">
         <h2>The service</h2>
         <p>
-          MyPDF Tools provides browser-based tools for working with PDF and related files — merging,
-          splitting, converting, compressing, signing and similar tasks. All processing happens on
-          your own device; we do not receive, store or have access to your files (see the{' '}
+          MyPDF Tools provides tools for working with PDF and related files: merging,
+          splitting, converting, compressing, signing and similar tasks. The free tools process
+          files on your own device; we do not receive, store or have access to those files (see the{' '}
           <Link href="/privacy">Privacy Policy</Link>).
         </p>
 
@@ -39,7 +39,7 @@ export default function TermsPage() {
         <ul>
           <li>Only process files you own or have the right to modify.</li>
           <li>
-            Check every output file before relying on it — conversions can simplify complex layouts,
+            Check every output file before relying on it. Conversions can simplify complex layouts,
             and you are responsible for verifying the result, especially for legal, financial or
             official documents.
           </li>
@@ -58,7 +58,7 @@ export default function TermsPage() {
         <h2>Intellectual property</h2>
         <p>
           The site, its design and its code belong to MyPDF Tools. Your documents remain entirely
-          yours — using a tool gives us no rights over your files or their contents.
+          yours. Using a tool gives us no rights over your files or their contents.
         </p>
 
         <h2>Changes</h2>
@@ -67,10 +67,10 @@ export default function TermsPage() {
           page with its date; continuing to use the site after an update means you accept the new terms.
         </p>
 
-        <h2>Contact</h2>
+        <h2>Related pages</h2>
         <p>
-          Questions about these terms can be raised through the contact options on the{' '}
-          <Link href="/">homepage</Link>.
+          See also our <Link href="/privacy">Privacy Policy</Link> and the{' '}
+          <Link href="/#tools">full list of tools</Link>.
         </p>
       </div>
     </div>

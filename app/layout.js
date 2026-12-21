@@ -12,12 +12,12 @@ export async function generateMetadata() {
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${settings.siteName} — Free Online PDF Tools`,
+      default: `${settings.siteName}: Free Online PDF Tools`,
       template: `%s | ${settings.siteName}`,
     },
     description: settings.description,
     openGraph: {
-      title: `${settings.siteName} — Free Online PDF Tools`,
+      title: `${settings.siteName}: Free Online PDF Tools`,
       description: settings.description,
       url: SITE_URL,
       type: 'website',
@@ -26,7 +26,7 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${settings.siteName} — Free Online PDF Tools`,
+      title: `${settings.siteName}: Free Online PDF Tools`,
       description: settings.description,
     },
     icons: {

@@ -1,7 +1,7 @@
 import SiteEditor from "../../../components/admin/SiteEditor";
 
 export const metadata = {
-  title: "Admin — Site & content",
+  title: "Admin: Site & content",
   robots: { index: false, follow: false },
 };
 

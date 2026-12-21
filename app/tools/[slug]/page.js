@@ -16,8 +16,10 @@ export async function generateMetadata({ params }) {
   if (!tool) return {};
   const settings = await getSettings();
   const premium = tool.premium || tool.premiumOnly;
-  const title = premium ? `${tool.name} Online` : `${tool.name} — Free Online`;
-  const description = `${tool.blurb} ${premium ? 'Part of' : 'Free, no sign-up,'} ${settings.siteName} — it runs entirely in your browser, so your files never leave your device.`;
+  const title = premium ? `${tool.name} Online` : `${tool.name}: Free Online`;
+  const description = premium
+    ? `${tool.blurb} Part of ${settings.siteName} Premium.`
+    : `${tool.blurb} Free, no sign-up, on ${settings.siteName}. It runs entirely in your browser, so your files never leave your device.`;
   const url = `${SITE_URL}/tools/${tool.slug}`;
   return {
     title,
@@ -51,7 +53,7 @@ export default async function ToolPage({ params }) {
       {
         '@type': 'WebApplication',
         '@id': `${pageUrl}#app`,
-        name: `${tool.name} — ${settings.siteName}`,
+        name: `${tool.name}: ${settings.siteName}`,
         url: pageUrl,
         description: tool.blurb,
         applicationCategory: 'UtilitiesApplication',
@@ -101,7 +103,7 @@ export default async function ToolPage({ params }) {
           <h2>This tool is switched off right now</h2>
           <p>
             {tool.name} is temporarily unavailable while we work on it. The rest of the
-            toolbox is open — everything else still runs free, right in your browser.
+            toolbox is open, and the free tools still run right in your browser.
           </p>
           <Link href="/#tools" className="btn btn-primary btn-big">Browse the other tools</Link>
         </div>

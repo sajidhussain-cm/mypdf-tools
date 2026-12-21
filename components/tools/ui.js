@@ -40,7 +40,7 @@ export function ProNote() {
   return (
     <p style={{ margin: 0, fontSize: '.88rem', color: 'var(--ink-soft)' }}>
       <span className="badge-pro">Pro</span>{' '}
-      This is a Pro tool — fully working here during the launch preview.
+      This is a Pro tool. It is fully working here during the launch preview.
     </p>
   );
 }

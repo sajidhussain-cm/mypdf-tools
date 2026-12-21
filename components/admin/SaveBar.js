@@ -12,7 +12,7 @@ export default function SaveBar({ dirty, saving, savedAt, saveError, onSave, onR
           <span className="padm-status-dirty">Unsaved changes</span>
         ) : savedAt ? (
           <span className="padm-status-ok">
-            Saved ✓ · {savedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            Saved at {savedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
           </span>
         ) : (
           <span>All changes saved</span>

@@ -1,7 +1,7 @@
 import Overview from "../../components/admin/Overview";
 
 export const metadata = {
-  title: "Admin — Overview",
+  title: "Admin: Overview",
   robots: { index: false, follow: false },
 };
 

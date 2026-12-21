@@ -22,8 +22,8 @@ export default function Overview() {
       <p className="padm-eyebrow">Admin</p>
       <h1 className="padm-title">Overview</h1>
       <p className="padm-lede">
-        Everything on {settings.siteName} that visitors see — the name, the homepage
-        words, the prices and which tools are live — is set here. Changes appear on
+        Everything on {settings.siteName} that visitors see is set here: the name, the homepage
+        words, the prices and which tools are live. Changes appear on
         the public site within about a minute.
       </p>
 
@@ -53,7 +53,7 @@ export default function Overview() {
         </div>
         <div className="padm-stat">
           <div className="padm-stat-num">
-            {pro ? `${settings.pricing.currencySymbol} ${Number(pro.monthly).toLocaleString()}` : "—"}
+            {pro ? `${settings.pricing.currencySymbol} ${Number(pro.monthly).toLocaleString()}` : "Not set"}
           </div>
           <div className="padm-stat-label">{pro ? `${pro.name} plan / month` : "Pricing"}</div>
           <div className="padm-stat-note">
@@ -62,7 +62,7 @@ export default function Overview() {
         </div>
         <div className="padm-stat">
           <div className="padm-stat-num" style={{ fontSize: "1.25rem", lineHeight: 1.35 }}>
-            {meta ? SOURCE_LABELS[meta.source] || meta.source : "—"}
+            {meta ? SOURCE_LABELS[meta.source] || meta.source : "Not set"}
           </div>
           <div className="padm-stat-label">Settings storage</div>
           <div className="padm-stat-note">
@@ -73,15 +73,15 @@ export default function Overview() {
 
       <div className="padm-quick">
         <Link href="/admin/site">
-          <h3>Site &amp; content →</h3>
+          <h3>Site and content</h3>
           <p>Site name, tagline, the homepage hero and the Premium section wording.</p>
         </Link>
         <Link href="/admin/pricing">
-          <h3>Pricing →</h3>
-          <p>The three Premium tiers — names, monthly prices in PKR and feature lists.</p>
+          <h3>Pricing</h3>
+          <p>The three Premium tiers: names, monthly prices in PKR and feature lists.</p>
         </Link>
         <Link href="/admin/tools">
-          <h3>Tools →</h3>
+          <h3>Tools</h3>
           <p>Switch any of the {TOOLS.length} tools on or off, and choose which are Premium-gated.</p>
         </Link>
       </div>

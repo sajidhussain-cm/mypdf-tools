@@ -81,5 +81,5 @@ export function useSettings() {
 export const SOURCE_LABELS = {
   supabase: "Supabase database",
   local: "Local file (data/settings.json)",
-  defaults: "Built-in defaults — nothing saved yet",
+  defaults: "Built-in defaults, nothing saved yet",
 };

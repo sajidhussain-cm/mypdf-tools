@@ -37,7 +37,7 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
       const next = [...base];
       for (const f of accepted) {
         if (total + f.size > MAX_TOTAL_BYTES) {
-          problems.push(`"${f.name}" was not added — together these files would pass the ${formatLimit(MAX_TOTAL_BYTES)} safety limit for in-browser processing.`);
+          problems.push(`"${f.name}" was not added. Together these files would pass the ${formatLimit(MAX_TOTAL_BYTES)} safety limit for in-browser processing.`);
           continue;
         }
         total += f.size;
@@ -87,7 +87,7 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
         >
           <div className="dz-ic"><ToolIcon path={tool.icon} size={28} /></div>
           <h2>Drop your {tool.multiple ? 'files' : 'file'} here</h2>
-          <p>or click to browse — everything is processed on this device, nothing is uploaded.</p>
+          <p>or click to browse. Everything is processed on this device, nothing is uploaded.</p>
           <span className="btn btn-primary">Select {tool.multiple ? 'files' : 'a file'}</span>
           <span className="dz-formats">{formatHint(tool.accept)}</span>
           <input
@@ -109,8 +109,8 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
               <span className="fsize">{formatSize(f.size)}</span>
               {tool.multiple && files.length > 1 && (
                 <>
-                  <button className="mini" aria-label="Move up" onClick={() => moveFile(f.id, -1)}>↑</button>
-                  <button className="mini" aria-label="Move down" onClick={() => moveFile(f.id, 1)}>↓</button>
+                  <button className="mini" aria-label="Move up" onClick={() => moveFile(f.id, -1)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg></button>
+                  <button className="mini" aria-label="Move down" onClick={() => moveFile(f.id, 1)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg></button>
                 </>
               )}
               <button aria-label={`Remove ${f.name}`} onClick={() => removeFile(f.id)}>×</button>
@@ -153,11 +153,11 @@ export default function ToolShell({ tool, children, hideDropzone = false }) {
 function formatHint(accept) {
   if (!accept) return '';
   if (accept === 'application/pdf') return 'PDF files';
-  if (accept.startsWith('image/')) return 'Image files — JPG, PNG, WebP and more';
-  if (accept.includes('wordprocessingml') || accept.includes('.doc')) return 'Word documents — .doc and .docx';
-  if (accept.includes('spreadsheetml') || accept.includes('.xls')) return 'Spreadsheets — .xls, .xlsx and .csv';
-  if (accept.includes('presentationml') || accept.includes('.pptx')) return 'Presentations — .pptx';
-  if (accept.includes('text/html')) return 'HTML files — .html and .htm';
+  if (accept.startsWith('image/')) return 'Image files: JPG, PNG, WebP and more';
+  if (accept.includes('wordprocessingml') || accept.includes('.doc')) return 'Word documents: .doc and .docx';
+  if (accept.includes('spreadsheetml') || accept.includes('.xls')) return 'Spreadsheets: .xls, .xlsx and .csv';
+  if (accept.includes('presentationml') || accept.includes('.pptx')) return 'Presentations: .pptx';
+  if (accept.includes('text/html')) return 'HTML files: .html and .htm';
   return 'Supported files for this tool';
 }
 

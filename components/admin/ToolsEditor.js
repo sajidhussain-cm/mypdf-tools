@@ -41,13 +41,13 @@ export default function ToolsEditor() {
         {liveCount} of {TOOLS.length} tools are live and {premiumCount} are Premium-gated.
         A switched-off tool disappears from the homepage and its page shows a short
         “switched off” notice. A Premium-gated tool shows the upgrade screen instead of
-        running — server-only tools (AI Summarizer, Translate, PDF/A) are always gated.
+        running. Server-only tools (AI Summarizer, Translate, PDF/A) are always gated.
       </p>
 
       <div className="padm-tools-tools">
         <input
           type="search"
-          placeholder="Search tools — try “merge” or “ocr”"
+          placeholder="Search tools, for example merge or ocr"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search tools"
@@ -81,7 +81,7 @@ export default function ToolsEditor() {
                   <span className="padm-tool-name">{t.name}</span>
                   <span className="padm-tool-slug">/tools/{t.slug}</span>
                   {t.premiumOnly && (
-                    <span className="padm-lock-note">Server-only — always Premium-gated</span>
+                    <span className="padm-lock-note">Server-only, always Premium-gated</span>
                   )}
                 </td>
                 <td>
@@ -96,7 +96,7 @@ export default function ToolsEditor() {
                 </td>
                 <td>
                   <Toggle
-                    tone="amber"
+                    tone="accent"
                     checked={Boolean(f.premium)}
                     onChange={(v) => setFlag(t.slug, { premium: v })}
                     label={`${t.name} premium`}
@@ -104,7 +104,7 @@ export default function ToolsEditor() {
                 </td>
                 <td>
                   <span className="padm-row-state">
-                    {f.enabled === false ? "Hidden — off notice" : gated ? "Upgrade screen" : "Runs free"}
+                    {f.enabled === false ? "Hidden, off notice shown" : gated ? "Upgrade screen" : "Runs free"}
                   </span>
                 </td>
               </tr>

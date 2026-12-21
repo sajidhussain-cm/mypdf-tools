@@ -57,7 +57,7 @@ export function OcrPdf({ tool }) {
                         y: heightPt - line.bbox.y1 * sy,
                         size, font, opacity: 0,
                       });
-                    } catch { /* unsupported glyphs — skip line */ }
+                    } catch { /* unsupported glyphs, skip line */ }
                   }
                   allText += `\n--- Page ${p} ---\n${data.text}`;
                   prog((p / pdf.numPages) * 92);
@@ -107,7 +107,7 @@ export function ComparePdf({ tool }) {
         <div className="panel">
           <ProNote />
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
-            Add exactly two PDFs — original first, revised second. Their text is compared line by
+            Add exactly two PDFs: original first, revised second. Their text is compared line by
             line: red lines were removed, green lines were added.
           </p>
           <ProcessButton working={working} disabled={files.length !== 2}
@@ -166,7 +166,7 @@ export function PdfToMarkdown({ tool }) {
         <div className="panel">
           <ProNote />
           <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '.93rem' }}>
-            Text is extracted and structured with Markdown heuristics — larger lines become
+            Text is extracted and structured with Markdown heuristics. Larger lines become
             headings, bullets and numbered lines become lists.
           </p>
           <ProcessButton working={working} disabled={!files.length}

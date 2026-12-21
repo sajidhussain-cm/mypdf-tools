@@ -5,7 +5,7 @@ export function generateMetadata() {
   return {
     title: 'Privacy Policy',
     description:
-      'How MyPDF Tools handles your information. Every tool runs in your browser — your files are never uploaded to a server.',
+      'How MyPDF Tools handles your information. Free tools run in your browser, so your files are never uploaded to a server.',
     alternates: { canonical: `${SITE_URL}/privacy` },
   };
 }
@@ -15,15 +15,17 @@ export default function PrivacyPage() {
     <div className="wrap">
       <section className="tool-head">
         <h1>Privacy Policy</h1>
-        <p>Last updated: December 6, 2026. Written in plain language, because policies should be readable.</p>
+        <p>Last updated: December 21, 2026. Written in plain language, because policies should be readable.</p>
       </section>
 
       <div className="legal-doc">
         <h2>The short version</h2>
         <p>
-          Every MyPDF Tools tool runs entirely in your own browser. The files you open, merge, split,
-          convert or sign are processed on your device and are <strong>never uploaded to our servers</strong> —
-          we could not look at them even if we wanted to. When you close the tab, the file data is gone.
+          The free MyPDF Tools tools run entirely in your own browser. The files you open, merge, split,
+          convert or sign with them are processed on your device and are <strong>never uploaded to our servers</strong>.
+          We could not look at them even if we wanted to. When you close the tab, the file data is gone.
+          Tools marked Premium are not part of the free in-browser set; if a Premium tool ever needs
+          server-side processing, this page will say so before that tool opens.
         </p>
 
         <h2>What we collect</h2>
@@ -54,8 +56,11 @@ export default function PrivacyPage() {
 
         <h2>Third-party services</h2>
         <p>
-          The site is hosted on Vercel. Fonts and libraries are served with the site itself. Because
-          processing happens on your device, no document data is shared with any third party.
+          The site is hosted on Vercel, and its fonts and libraries are served with the site itself.
+          One exception: the OCR tool downloads its language pack from a public content delivery
+          network the first time you use it. That download brings code and language data to your
+          browser; your document is not sent anywhere. Because free-tool processing happens on your
+          device, no document data is shared with any third party.
         </p>
 
         <h2>Your choices</h2>
@@ -70,10 +75,10 @@ export default function PrivacyPage() {
           and change the date at the top before the change takes effect.
         </p>
 
-        <h2>Contact</h2>
+        <h2>Related pages</h2>
         <p>
-          Questions about privacy can be raised through the contact options on the{' '}
-          <Link href="/">homepage</Link>. See also our <Link href="/terms">Terms of Use</Link>.
+          See also our <Link href="/terms">Terms of Use</Link> and the{' '}
+          <Link href="/#tools">full list of tools</Link>.
         </p>
       </div>
     </div>
