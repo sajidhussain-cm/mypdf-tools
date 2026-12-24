@@ -11,12 +11,12 @@ export async function generateMetadata() {
   const settings = await getSettings();
   return {
     metadataBase: new URL(SITE_URL),
-    // Search Console verification: set GOOGLE_SITE_VERIFICATION in
-    // Vercel env to the token from the property setup, redeploy, then
-    // click Verify. No tag is emitted while the env var is unset.
-    ...(process.env.GOOGLE_SITE_VERIFICATION
-      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-      : {}),
+    // Search Console ownership verification (property added 2026-12-24).
+    verification: {
+      google:
+        process.env.GOOGLE_SITE_VERIFICATION ||
+        'wjDg6l0_hOEXMZTgUWXMk5WvbMuEhHuuexEKktB4h-M',
+    },
     title: {
       default: `${settings.siteName}: Free Online PDF Tools`,
       template: `%s | ${settings.siteName}`,
