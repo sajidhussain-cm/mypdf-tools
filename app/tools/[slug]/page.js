@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   const premium = tool.premium || tool.premiumOnly;
   const title = premium ? `${tool.name} Online` : `${tool.name}: Free Online`;
   const description = premium
-    ? `${tool.blurb} Part of ${settings.siteName} Premium.`
+    ? `${tool.blurb} Part of ${settings.siteName} Premium, with bigger files and batch processing.`
     : `${tool.blurb} Free, no sign-up, on ${settings.siteName}. It runs entirely in your browser, so your files never leave your device.`;
   const url = `${SITE_URL}/tools/${tool.slug}`;
   return {
